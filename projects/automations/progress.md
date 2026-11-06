@@ -1,5 +1,10 @@
 # Project Progress
 
+> Paths in entries dated before 2026-11-06 may point into `plans/`, a folder retired that day: its
+> audits were deleted once actioned and its specs now live in `specs/`. The entries are left as written
+> so the record stays accurate.
+
+
 ## Current state
 
 The repo is a shared Agent-Skills toolkit (`.agents/skills/`) plus its non-skill SEO tooling (`seo/`). No service runtimes live here.
