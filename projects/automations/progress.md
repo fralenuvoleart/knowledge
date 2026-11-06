@@ -13,7 +13,7 @@ The repo is a shared Agent-Skills toolkit (`.agents/skills/`) plus its non-skill
 - Analysis modules: GSC (movers, striking distance, low CTR with own-data CTR curve, cannibalization, decay classes, brand/language split, value model, totals, inspection summary), GA4 by the rules (channels, page types, languages, AI share, Search Console vs GA4), crawler (robots per path, sitemaps, link graph, hreflang, canonicals, page facts; robots.txt respected), DataForSEO and Ads helpers, coverage.
 - Fixed run folders + shared cache in `~/Documents/seo-reports`; weekly `seo-brief` merges and ranks actions across reports.
 
-## In Progress
+## History (newest first)
 
 ### 2026-11-04 — unified reports layout (spec `specs/unified-reports-layout.md`)
 - `~/Documents/Reports/<site>/{<skill>/{runs,MD,PDF},_shared/{cache,spreadsheets}}`; `seo/runs.py` (run_dir, cache_dir, runs glob, prune by run date — never MD/PDF or non-SEO runs, export default), settings.json root removed (`runs.shared_root`); kinsta orchestrator `runs_base` + per-run folders + `site`/`env`/`geo_cache` in state; analyze_logs/probe_baseline read them (legacy path fallback kept). Tests: `test_runs.py` 10/10 (new layout, one root, export default, prune keeps PDF), `test_kinsta_client.py` 9/9. Data migrated (1,038 files, 0 lost); latest real run re-validated and rebuilt in a scratch copy.
@@ -21,7 +21,7 @@ The repo is a shared Agent-Skills toolkit (`.agents/skills/`) plus its non-skill
 ### 2026-11-04 — run-data locations audited; spec-first harness rule
 - kinsta-logs: `probe_baseline.py` recorded `probe_baseline` into the skill folder's `.run_state.json` (normally absent → never recorded); now the run dir's. Skill-folder state fallbacks removed from `analyze_logs.py`, `build_report.py`, `probe_targeted.py` (now requires `--dir`); stale `.gitignore` lines dropped. Test `baseline probe recorded in run state` (7/7).
 - Run data goes only outside the repo: SEO `~/Documents/seo-reports/` (runs, cache, brief state, spreadsheets), published MD/PDF `~/Documents/Reports/<site>/<skill>/`, kinsta raw `~/Downloads/kinsta-logs/`. In-repo by design: `seo/config/sites/<domain>.history.md` (action history, git-tracked), kinsta `references/site-context.md` + `kinsta-history.md` (agent-maintained knowledge), dev artifacts `seo/tool-schemas.json`, `seo/tool-map.md`.
-- `harness/spec-template.md` + AGENTS.md "Spec first" rule (spec in `plans/<date>-<task>.spec.md`, owner approval before implementing; every criterion names its check).
+- `harness/spec-template.md` + AGENTS.md "Spec first" rule (spec in `specs/<task>.md`, owner approval before implementing; every criterion names its check).
 
 ### 2026-11-04 — one MCP config
 - `.roo/mcp.json` replaced by a symlink to `../.mcp.json` (its six servers were identical there); Roo now also sees `tavily` and `context7`. No gate check (owner choice).
@@ -35,8 +35,8 @@ The repo is a shared Agent-Skills toolkit (`.agents/skills/`) plus its non-skill
 - Gate: `bash seo/check.sh` → **ALL GREEN** (Python 3.10, linked VM).
 - Verification pass (same day): **fixed `kinsta_rpc.sh` classifying by grepping the whole response** — status codes inside a fetched log (403/500/429) would have marked good fetches as failed; it now reads only the JSON-RPC envelope (`error`, `result.isError`), stderr only when there is no answer (`test_kinsta_client.py` 6/6 incl. the real fixtures). `degrade_for_html` keeps an unknown or malformed chart as a code block instead of dropping it. `analyze_logs.py` re-exports by explicit import lists (pyflakes-clean), `log_classify.py` imports explicit names; fixture `context.json` identical to pre-split with access + error data (`--hours 100000`). Stale refs fixed: `seo-backlink-check` `.roo/mcp.json`, `charts.md` chromium note, report-export Output Structure, `COMMANDS.md` report location; `resolve.py` dead `MCP_JSON` removed; kinsta/report-export SKILL.md define `REPORT_PATH`/`SITE`/`PDF_PATH`. Gate ALL GREEN without and with typst (CI-equivalent).
 
-### 2026-11-04 — `billion-context` adjacent `output_config` & assistant-prefill host patch (`plans/patch-billion-context-output-config.py`)
-- Updated `plans/patch-billion-context-output-config.py` (`--apply` / `--revert` / `--with-fold-patches`) for `/home/francesco/.pi/agent/npm/node_modules/billion-context/dist/{index.js,agent/pi-native.js,agent/opencode-native.js}` (read-only mount inside sandbox).
+### 2026-11-04 — `billion-context` adjacent `output_config` & assistant-prefill host patch (`tools/patch-billion-context-output-config.py`, since lost)
+- Updated `tools/patch-billion-context-output-config.py` (`--apply` / `--revert` / `--with-fold-patches`) for `/home/francesco/.pi/agent/npm/node_modules/billion-context/dist/{index.js,agent/pi-native.js,agent/opencode-native.js}` (read-only mount inside sandbox).
 - Default patches (`DEFAULT_PATCHES`):
   1. `output_config_dedup` (already applied on disk): deduplicates adjacent `{role: "system", content: [], output_config: ...}` in `healIllegalSystemPositions(out)`.
   2. `failed_compress_rcpt_role`: changes `acp_loop_r${round}_rcpt` in `runCompressLoop`'s failed-compress branch from `role: "assistant"` to `role: "user"`.
@@ -101,15 +101,6 @@ The repo is a shared Agent-Skills toolkit (`.agents/skills/`) plus its non-skill
 - `.pi/extensions/verify-gate.ts`: identified bug at line 84 where `retries` increments on every gate run (`retries += 1`) and is never reset when `ok` is `true`, disabling the gate after 2 green runs in a long session. Applied 1-line fix (`if (ok) { retries = 0; return; }`) and added `// @ts-nocheck` at line 1 to silence cosmetic editor TS diagnostics (`2591`/`7006`).
 - `~/.config/Code - OSS/User/settings.json`: applied `pendant.defaultPreset: "DS Flash PBS"`, `pendant.chat.promptSuggestionsEnabled: false` + `pendant.chat.promptSuggestions.model: "openrouter/~deepseek/deepseek-flash-latest"`, and expanded `pendant.sandbox.allowWrite` to include `/home/francesco/Documents/` and `/home/francesco/.config`.
 - `~/.config/billion-context/billion-context.json`: added `pi.subagents` (`maxConcurrent: 3` instead of `Infinity`, and role models matching `pendantSubagents`: `reviewer` → `openrouter/google/gemini-4-argon`, `planner`/`oracle` → `openrouter/anthropic/claude-sonnet-5.5`, `researcher`/`worker` → `openrouter/~deepseek/deepseek-flash-latest`, all `thinkingLevel: "high"`) so `acp_delegate` subagents do not inherit the parent model when `defaultModel` is `deepseek-flash-latest` or spawn unbounded processes.
-
-## Upcoming
-
-- **Security**: rotate the Tavily and Kinsta API keys exposed in the previously-tracked `.roo/mcp.json` (now untracked) and now also present in `.mcp.json` (gitignored as of 2026-11-02); review the auto-approve lists. **Decided 2026-11-02: rotation declined (option C2) — keys stay in the gitignored `.mcp.json`; risk accepted by the owner, do not re-raise unless exposure changes.** Config layout also settled: keep the `.roo/mcp.json` → `../.mcp.json` symlink, no template/generator, no drift check (A1+B3); stale `.roo/mcp.json.bak` deleted.
-- **DataForSEO** — connect (`.roo/mcp.json` + `servers.dataforseo.configured` in `seo/capabilities.json`) to enable `seo-backlink-check` and the SERP/competitor sections; then set `serp_locations` in the profile.
-- **Search Console bulk export to BigQuery** — owner decision; only route to history beyond 16 months (no backfill: starts when enabled).
-- **SEO sheet Apps Script** — switch it to read `seo/config/rules/pbservices.ge.json` (needs the script code).
-- **Tavily schema cache** — run `python3 seo/mcp_client.py tavily` locally so `--validate-cached` covers `web.*`.
-- **Google Business Profile** — connect to unlock map-pack analysis for local markets (`seo-audit`).
 
 ## kinsta-logs maintenance (2026-11-04)
 - Done: report_paths.py + tests, temp-dir Typst export, bot_verdicts override + test, EXPIRED counting, top-10 targeted probe (live snapshot), audit.sh, SKILL.md path/output updates. seo/check.sh ALL GREEN.

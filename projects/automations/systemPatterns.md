@@ -49,15 +49,15 @@ Rules:
 - Side effects (Indexing API submissions, `[done]` history entries) only after explicit user confirmation. `gsc.indexing` carries `policy.write`: a plan step needs `"confirm": true` and the run `--allow-write`.
 - Findings structure has one source: `seo/references/findings-schema.json` (enforced by the stdlib Draft-7 subset `seo/report/schema_lite.py`; an unimplemented keyword fails loudly instead of being silently ignored; `x-message` = the error text; `jsonschema` is a dev-only oracle in `tests/test_schema_equivalence.py`). Hand-written checks only for cross-field rules (date order, overlap, weeks inside the window, endDate before as_of).
 - Retention is a command, not a timer: `retention_days` (180) is applied by `seo/runs.py prune` or `pipeline.py --prune`; runs and cache entries are otherwise kept forever. A pull's evidence file is the raw MCP envelope, a local step's is the parsed object.
-- Plan files live in `plans/` and stay **git-ignored** — owner directive: never commit `plans/` (superseded audits are deleted, not archived in git; the link test skips the folder).
-- CI: `bash seo/check.sh` (offline, portable, stdlib-only — no third-party package needed); `--live` adds live schema validation on the workstation. GitHub CI runs it on Python 3.10 and 3.12 with `typst` installed, so the PDF theme/chart tests run. Every relative Markdown link in the repo must resolve (`seo/tests/test_repo_links.py`; only `plans/` excluded).
+- A spec for a change lives in `specs/<task>.md` and is **tracked**: a decision worth taking is worth keeping. `scratch/` is the git-ignored folder, for local audits only; the link test skips it.
+- CI: `bash seo/check.sh` (offline, portable, stdlib-only — no third-party package needed); `--live` adds live schema validation on the workstation. GitHub CI runs it on Python 3.10 and 3.12 with `typst` installed, so the PDF theme/chart tests run. Every relative Markdown link in the repo must resolve (`seo/tests/test_repo_links.py`; only `scratch/` excluded).
 - MCP config: the runtime reads `.mcp.json` (pi's) via `mcp_client.mcp_config_path()` (`MCP_CONFIG` overrides, relative = repo root); `.mcp.json` is **generated** by `tools/render-mcp-config.mjs` from `.mcp.json.example` + `~/.config/dsh/credentials.env` — never edited by hand, because Pi can expand `${VAR}` while the SEO runtime does not, so the file carries literal values; `--check` fails when it is stale. (`.roo/mcp.json` and Roo Code were removed 2026-11-05.) `test_mcp_config.py` asserts every registry server not marked `configured: false` is present.
 
 ---
 
 ## 🧭 Harness — spec first
 
-- Changes under `seo/`, `.agents/skills/` or `harness/` start from `harness/spec-template.md` → `plans/<date>-<task>.spec.md`, approved by the owner before implementation; each acceptance criterion names its check (test, command, gate, or `owner`).
+- Changes under `seo/`, `.agents/skills/` or `harness/` start from `harness/spec-template.md` → `specs/<task>.md`, approved by the owner before implementation; each acceptance criterion names its check (test, command, gate, or `owner`).
 
 ## 📄 Report delivery (report-export) — invariants
 

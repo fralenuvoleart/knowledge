@@ -111,3 +111,12 @@
 ---
 
 *This file describes durable architectural rules, not a changelog. When a pattern changes, update the entry in place.*
+
+## 🧾 Rules that came out of the 2026-10 hardening
+
+- **Lang switcher**: the options were removed — `FRL_LANGSWITCHER_ARGS` is the single source. Do not
+  reintroduce a stored option for it.
+- **`auto_preload`**: skips the no-op loop when an object cache is active, and preloads transients only.
+  Keep both conditions; removing either turns it into a busy loop.
+- **GeoDirectory `places_by_lang`**: the Polylang call is guarded on purpose. Unguarding it breaks sites
+  where Polylang is not active.
