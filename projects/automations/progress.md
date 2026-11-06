@@ -15,7 +15,7 @@ The repo is a shared Agent-Skills toolkit (`.agents/skills/`) plus its non-skill
 
 ## In Progress
 
-### 2026-11-04 — unified reports layout (spec `plans/2026-11-04-unified-reports-layout.spec.md`)
+### 2026-11-04 — unified reports layout (spec `docs/specs/2026-11-04-unified-reports-layout.md`)
 - `~/Documents/Reports/<site>/{<skill>/{runs,MD,PDF},_shared/{cache,spreadsheets}}`; `seo/runs.py` (run_dir, cache_dir, runs glob, prune by run date — never MD/PDF or non-SEO runs, export default), settings.json root removed (`runs.shared_root`); kinsta orchestrator `runs_base` + per-run folders + `site`/`env`/`geo_cache` in state; analyze_logs/probe_baseline read them (legacy path fallback kept). Tests: `test_runs.py` 10/10 (new layout, one root, export default, prune keeps PDF), `test_kinsta_client.py` 9/9. Data migrated (1,038 files, 0 lost); latest real run re-validated and rebuilt in a scratch copy.
 
 ### 2026-11-04 — run-data locations audited; spec-first harness rule
