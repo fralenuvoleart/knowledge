@@ -14,8 +14,11 @@ Each project folder holds the same four files:
 
 - `productContext.md` — what it is, and who it is for
 - `systemPatterns.md` — how it is built, and what must not break
-- `activeContext.md` — where it stands right now
-- `progress.md` — how it got here, dated
+- `activeContext.md` — **only** what is true now and what is open; short on purpose
+- `progress.md` — how it got here, dated, newest first
+
+When something finishes, it moves from `activeContext.md` to `progress.md` and leaves the active file.
+That is the rule that stops the two from saying the same thing.
 
 ## How tools read it
 

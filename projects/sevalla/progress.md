@@ -1,7 +1,9 @@
-# Project Progress
+# Project Progress — sevalla
 
 ## Completed
 
+- Nothing recorded yet.
+
 ## In Progress
 
-## Upcoming
+- Nothing recorded yet.
