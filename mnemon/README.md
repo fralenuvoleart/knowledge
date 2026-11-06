@@ -9,17 +9,25 @@ mean something when we look at them.
 mnemon/
 ├── runtime/                  the global profile — USER.md and MEMORY.md, injected every turn
 ├── documents/                documents that are not tied to one project
-└── workspaces/<hash>/        one folder per project — NOT in use (see below)
+└── workspaces/<hash>/        one folder per project — holds that project's MEMORY.md
 ```
 
-## Mode: global
+## Two scopes at once
 
-Per-workspace mode was switched off on 2026-11-06. Every conversation was opened in
-`default-workspace`, so all memory landed in one bucket anyway and the hash folders only added
-noise. Turn it back on when sessions are actually opened from `~/code/automations` and
-`~/code/pbservices`. The retired folders were deleted; nothing was lost.
+This is the current setting, and it is easy to get wrong:
 
-## Which folder is which project (only when per-workspace is on)
+| What | Scope | Where |
+|---|---|---|
+| `USER.md` — who I am | **global** (`runtimeUserScope: global`) | `runtime/` |
+| `MEMORY.md` — project facts | **per workspace** (`storageScope: custom`) | `workspaces/<hash>/runtime/` |
+| Documents | global | `documents/` |
+
+So the `workspaces/` folders are **live**, not leftovers. Deleting one destroys that project's
+`memories.json` — the Markdown beside it is only a projection — and the memory source then fails
+for that workspace. They are safe to delete only if you first switch `runtimeUserScope` away from
+per-workspace and confirm the folders are stale.
+
+## Which folder is which project
 
 The folder name is the **SHA-256 of the project's absolute path**, nothing else. To find one:
 
