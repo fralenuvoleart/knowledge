@@ -26,7 +26,7 @@ The repo is a shared Agent-Skills toolkit (`.agents/skills/`) plus its non-skill
 ### 2026-11-04 — run-data locations audited; spec-first harness rule
 - kinsta-logs: `probe_baseline.py` recorded `probe_baseline` into the skill folder's `.run_state.json` (normally absent → never recorded); now the run dir's. Skill-folder state fallbacks removed from `analyze_logs.py`, `build_report.py`, `probe_targeted.py` (now requires `--dir`); stale `.gitignore` lines dropped. Test `baseline probe recorded in run state` (7/7).
 - Run data goes only outside the repo: SEO `~/Documents/seo-reports/` (runs, cache, brief state, spreadsheets), published MD/PDF `~/Documents/Reports/<site>/<skill>/`, kinsta raw `~/Downloads/kinsta-logs/`. In-repo by design: `seo/config/sites/<domain>.history.md` (action history, git-tracked), kinsta `references/site-context.md` + `kinsta-history.md` (agent-maintained knowledge), dev artifacts `seo/tool-schemas.json`, `seo/tool-map.md`.
-- `harness/spec-template.md` + AGENTS.md "Spec first" rule (spec in `specs/<task>.md`, owner approval before implementing; every criterion names its check).
+- `specs/_template.md` + AGENTS.md "Spec first" rule (spec in `specs/<task>.md`, owner approval before implementing; every criterion names its check).
 
 ### 2026-11-04 — one MCP config
 - `.roo/mcp.json` replaced by a symlink to `../.mcp.json` (its six servers were identical there); Roo now also sees `tavily` and `context7`. No gate check (owner choice).

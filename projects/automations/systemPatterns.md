@@ -57,7 +57,7 @@ Rules:
 
 ## 🧭 Harness — spec first
 
-- Changes under `seo/`, `.agents/skills/` or `harness/` start from `harness/spec-template.md` → `specs/<task>.md`, approved by the owner before implementation; each acceptance criterion names its check (test, command, gate, or `owner`).
+- Changes under `seo/`, `.agents/skills/` or `harness/` start from `specs/_template.md` → `specs/<task>.md`, approved by the owner before implementation; each acceptance criterion names its check (test, command, gate, or `owner`).
 
 ## 📄 Report delivery (report-export) — invariants
 
