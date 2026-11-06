@@ -1,3 +1,8 @@
-runtime/
-documents/
-*.lock
+# mnemon machine state — never tracked. The readable markdown beside it is.
+mnemon/**/memories.json
+mnemon/**/.memories.lock
+mnemon/**/index.json
+mnemon/**/.index.lock
+mnemon/**/*.db
+mnemon/**/*.db-wal
+mnemon/**/*.db-shm
