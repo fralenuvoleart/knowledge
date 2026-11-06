@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "bodies": [
+    {
+      "id": "default",
+      "name": "Project decisions",
+      "description": "Durable facts and decisions about Francesco's projects: hosts, credentials layout, conventions, tool configuration, and choices already made. Not personal preferences — those belong in the user profile.",
+      "active": true,
+      "createdAt": "2026-11-06T03:55:35.511Z",
+      "updatedAt": "2026-11-06T03:55:39.953Z"
+    }
+  ]
+}

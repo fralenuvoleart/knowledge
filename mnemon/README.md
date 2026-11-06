@@ -12,20 +12,34 @@ mnemon/
 └── workspaces/<hash>/        one folder per project — holds that project's MEMORY.md
 ```
 
-## Two scopes at once
+## Everything is here, and how it got here
 
-This is the current setting, and it is easy to get wrong:
+All three stores now live in this folder:
 
-| What | Scope | Where |
-|---|---|---|
-| `USER.md` — who I am | **global** (`runtimeUserScope: global`) | `runtime/` |
-| `MEMORY.md` — project facts | **per workspace** (`storageScope: custom`) | `workspaces/<hash>/runtime/` |
-| Documents | global | `documents/` |
+| What | Where |
+|---|---|
+| `USER.md` — who I am | `runtime/` |
+| `MEMORY.md` — project facts | `runtime/` (one pile) |
+| Documents | `documents/` |
+| Memory Spaces | `data/` |
 
-So the `workspaces/` folders are **live**, not leftovers. Deleting one destroys that project's
-`memories.json` — the Markdown beside it is only a projection — and the memory source then fails
-for that workspace. They are safe to delete only if you first switch `runtimeUserScope` away from
-per-workspace and confirm the folders are stale.
+Getting the runtime here took an explicit configuration row, because it defaults to `~/.mnemon`
+and ignores the core storage setting:
+
+```yaml
+- id: mnemon-source-runtime
+  config:
+    dataDir: /home/francesco/code/knowledge/mnemon
+    userDataDir: /home/francesco/code/knowledge/mnemon
+```
+
+Both keys are needed: `dataDir` covers `MEMORY.md`, `userDataDir` covers `USER.md`. With only the
+first, the profile kept resolving to `~/.mnemon`. **The change applies on restart** — a running
+plugin does not re-read its configuration, which is why a marker test right after the edit still
+landed in the old place.
+
+Verified 2026-11-06 after restart: an entry written through the tool appeared in
+`runtime/USER.md` here, and `~/.mnemon` was then removed.
 
 ## Which folder is which project
 
