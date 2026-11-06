@@ -9,12 +9,17 @@ mean something when we look at them.
 mnemon/
 ├── runtime/                  the global profile — USER.md and MEMORY.md, injected every turn
 ├── documents/                documents that are not tied to one project
-└── workspaces/<hash>/        one folder per project
-    ├── runtime/              that project's own MEMORY.md
-    └── documents/            that project's documents
+└── workspaces/<hash>/        one folder per project — NOT in use (see below)
 ```
 
-## Which folder is which project
+## Mode: global
+
+Per-workspace mode was switched off on 2026-11-06. Every conversation was opened in
+`default-workspace`, so all memory landed in one bucket anyway and the hash folders only added
+noise. Turn it back on when sessions are actually opened from `~/code/automations` and
+`~/code/pbservices`. The retired folders were deleted; nothing was lost.
+
+## Which folder is which project (only when per-workspace is on)
 
 The folder name is the **SHA-256 of the project's absolute path**, nothing else. To find one:
 
