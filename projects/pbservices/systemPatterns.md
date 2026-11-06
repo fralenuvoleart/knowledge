@@ -1,4 +1,4 @@
-# System: pbservices.ge
+# System Patterns
 
 A WordPress installation. The repository at `~/code/pbservices` is **not** a copy of the site — it tracks
 only the files edited on it.

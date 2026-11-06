@@ -1,4 +1,4 @@
-# State: pbservices.ge
+# Active Context
 
 **As of 2026-11-05**
 

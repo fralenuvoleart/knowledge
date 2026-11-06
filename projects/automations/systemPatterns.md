@@ -1,4 +1,4 @@
-# System: automations
+# System Patterns
 
 
 ## 🛠️ Developer Working Method

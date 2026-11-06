@@ -1,34 +1,35 @@
 # knowledge
 
-Facts about me and about my projects, kept as plain files. **Readable without any tool** — a text
-editor and a decade are enough. Nothing here depends on an agent, a plugin or a service.
+Facts about me and about my projects, kept as plain files. Readable without any tool — a text editor
+and a decade are enough.
 
-## Zones, and who owns each
+## What is here
 
-| Zone | Written by | Holds |
-|---|---|---|
-| `user.md` | me (or the agent, when I ask) | who I am, how I want to be worked with |
-| `projects/<name>/` | me, or the agent when I ask | how each project is built, where it stands, how it got here |
-| `runtime/` | **the agent, automatically** (when a memory plugin is enabled) | small observed facts |
-| `documents/` | **the agent** (when a memory plugin is enabled) | investigations and handovers it wrote |
+| Path | Holds |
+|---|---|
+| `USER.md` | who I am, how I want to be worked with |
+| `projects/<repo>/` | four files per repository, carried over from the old `memory-bank/` folders |
 
-`runtime/` and `documents/` belong to whatever memory tool is installed. They do not exist until one is.
-Everything else is mine and must never be generated wholesale.
+Each project folder holds the same four files:
 
-## The rule that keeps it working
-
-**One fact, one zone.** If the same thing appears twice, one copy is wrong. When something changes
-shape — a path, a default, a removed tool — fix it here in the same task that changed it.
-
-Precedence, when two sources disagree: **`AGENTS.md` wins for rules, this folder wins for facts, and the
-newer dated entry wins over an older one.**
+- `productContext.md` — what it is, and who it is for
+- `systemPatterns.md` — how it is built, and what must not break
+- `activeContext.md` — where it stands right now
+- `progress.md` — how it got here, dated
 
 ## How tools read it
 
-- `~/.dsh/AGENTS.md` names `user.md` and tells the agent to read it first.
-- Each repository's `AGENTS.md` names its project folder below.
-- Nothing here is loaded automatically. An agent opens a file when the task needs it, and the pointers
-  above are what make it know that.
+- `~/.dsh/AGENTS.md` names `USER.md` and tells the agent to read it first.
+- Each repository's `AGENTS.md` names its folder below.
+- Nothing here loads automatically. An agent opens a file when the task needs it.
+
+## The rule that keeps it working
+
+**One fact, one zone.** If the same thing appears twice, one copy is wrong. When something changes shape
+— a path, a default, a removed tool — fix it here in the same task that changed it.
+
+Precedence when two sources disagree: **`AGENTS.md` wins for rules, this folder wins for facts, and the
+newer dated entry wins over the older one.**
 
 ## Project map
 
@@ -36,6 +37,5 @@ newer dated entry wins over an older one.**
 |---|---|---|
 | `projects/automations/` | the skills repo and the SEO pipeline | `~/code/automations` |
 | `projects/pbservices/` | the `pbservices.ge` WordPress site | `~/code/pbservices` |
-
-Each project folder holds four files: `product.md` (what it is, who for), `system.md` (how it is built,
-what must not break), `state.md` (where it stands now), `log.md` (dated history).
+| `projects/fralenuvole/` | the `fralenuvole` WordPress plugin | `~/code/pbservices/wp-content/plugins/fralenuvole` |
+| `projects/sevalla/` | automation services shared with collaborators | `~/code/sevalla` |

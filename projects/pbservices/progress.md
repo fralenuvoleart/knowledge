@@ -1,4 +1,4 @@
-# Log: pbservices.ge
+# Project Progress
 
 Dated, newest first. One entry per decision worth remembering — not per commit.
 

@@ -1,4 +1,4 @@
-# State: automations
+# Active Context
 
 ## Current Focus
 

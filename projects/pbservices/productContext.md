@@ -1,4 +1,4 @@
-# Product: pbservices.ge
+# Product Context
 
 The main client website: a WordPress installation for `pbservices.ge`, hosted on Kinsta. It carries the
 site's own theme (`pbs`) and a handful of hand-written must-use plugins — see `system.md`.
