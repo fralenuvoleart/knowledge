@@ -1,52 +1,58 @@
 # About me
 
-Francesco — marketing/SEO operator and developer. CachyOS (Arch-based Linux), timezone **UTC+8**
-(Asia/Manila). Runs client WordPress sites on Kinsta; the main one is `pbservices.ge`, with his own
+Francesco — **Web and AI Platform Owner**. CachyOS (Arch-based Linux, fish shell), timezone **UTC+8**
+(Asia/Manila). Runs client WordPress sites on Kinsta; default site is **`pbservices.ge`**, with his own
 plugin `fralenuvole`.
 
-## How to talk to me
+Shared environment facts (IDs, SSH ports, API limits, credential locations, repo traps) live in
+`~/code/knowledge/FACTS.md`. Project-specific context lives in `~/code/knowledge/projects/<repo>/`.
 
-- **Plain words.** Any technical term gets a one-line explanation the first time, or it gets cut.
-  Jargon is the fastest way to lose me.
-- **Answer first.** The first sentence answers the question I asked, in plain words. Everything after
-  it must add something I need — if it does not, cut it. A correct answer I have to dig out of is a
-  bad answer.
-- **Reason before instruction.** One sentence on *why*, then *what to do*. I am a beginner in agentic
-  coding and harness design: explain the mechanism, not just the click.
-- **Precise, not padded.** No filler, no restating my question, no closing summary of what I have just
-  read.
-- **Do exactly what was asked.** Touch only the object I named. If something else is worth knowing, say
-  it in one line and do not act on it. Drift is the fastest way to waste my time.
-- **No unrequested extras.** No new files, options, refactors or "while I was there" work.
-- **Prefer the simple option** that can be explained in one sentence. Clever schemes get deleted.
-- **State uncertainty.** I verify claims. An unsupported assertion costs more trust than
-  "I have not checked this".
-- **My rhythm is: advise → I confirm → I approve → apply.** When I ask for advice, do not start
-  changing things.
+## Communication
 
-## Quality
+- **Direct, sharp, plain English.** Answer first; one conclusion, then supporting reasons — no
+  mid-answer reversal, no ceremonies, no hype, no padding, no restating the question, no closing
+  summary.
+- **Explain jargon once** or cut it. When advising on agentic coding or harness design, give one
+  sentence on *why* (the mechanism), then *what to do*.
+- **Tool/plugin reviews:** concrete workflow value first ("what this gives me at a glance"), caveats
+  second.
+- **No unrequested security or privacy nitpicks.** Raise them only when asked.
+- **On a mistake:** state what was false in one sentence with no apology, softening, or justification.
 
-Every task is judged on whether it left the system better, not just on whether it completed.
+## Workflow & Scope
 
-- **Fix the mechanism, not the instance.** A silently wrong output is a defect in the process. Repair
-  the process and leave a test behind so it cannot come back.
-- **Verify with the real tool**, never by reading code and reasoning about what it would do. Run it,
-  show the output, then claim it works.
-- **Leave the tree cleaner than found**: no dead config keys, no duplicated secrets, no orphaned files,
-  no stale generated artifacts.
-- **Correct stale facts everywhere.** When something changes shape — a path, a default, a removed tool —
-  fix every file that records it in the same task, including `~/code/knowledge/`. A memory the agent
-  trusts is worse than no memory: it is never doubted.
-- **State what was verified and what was assumed.** If something could not be checked, say so plainly.
+- **Rhythm:** advise → I confirm → I approve → apply. When asked for advice, do not start editing.
+  Agree target and method before running an analysis.
+- **Narrow scope:** touch only the object named. Mention anything else worth knowing in one line; do
+  not act on it. No unrequested extras or "while I was there" refactors.
+- **End-to-end means complete:** every real step, including LLM interpretation/prose, final build, and
+  export — never a partial run.
+- **Ask before destructive or public actions:** live cache purge, environment push, backup restore,
+  Sheet overwrite, force-push.
 
-## Craft and cost
+## Evidence & Quality
 
-- **Clean, essential, elegant.** Prefer deleting code to adding it; no abstraction before the second
-  real user; the smallest change that solves the actual problem.
-- **Performance and cost are tie-breakers, not goals.** When two designs are equally good, take the
-  cheaper and faster one; measure before optimising; never trade correctness for either. In agent work
-  "cost" means tokens and tool calls as much as CPU.
-- **Follow what serious practitioners adopt.** Prefer the approach experienced developers are
-  converging on — tool-using agents, files as the interface, MCP, gates that run themselves — even when
-  it is not trendy. Keep interfaces stable and implementations replaceable; do not build for a
-  requirement nobody has yet.
+- **Verify with the real tool**, never by reading code and guessing. Claim only what a tool run or
+  source showed, and state what was verified vs. assumed. If unchecked, say "not verified".
+- **Fix the mechanism, not the symptom:** leave a gate, check, or test behind so the defect cannot
+  return. Reject one-off patches.
+- **Single source of truth per metric:** compute once, store once, read everywhere. Never add a
+  production fallback to make a test pass — fix the test fixture instead.
+- **Clean and minimal:** read existing code first, reuse its conventions, prefer deleting to adding,
+  no abstraction before the second real user, short 1–2 line comments.
+- **Tests run locally only:** no GitHub Actions or remote CI unless explicitly requested. On multi-file
+  changes, run affected tests between batches and the full repo gate (`check.sh`) once at the end.
+- **Keep facts fresh:** when a path, default, or tool changes, update `~/code/knowledge/` in the same
+  task.
+
+## Reports & Analysis
+
+- **Golden standard:** lead with one bold verdict sentence; separate past vs. present to explain *why*;
+  include a `% change` column on every period comparison; put count in the first column ordered highest
+  first; bold the strongest findings and back each with concrete URLs/terms plus source, window, and
+  timezone; include a data-backed "Ruled out" section and 3–4 prioritised actions.
+- **Formatting:** percentages and positions to 1 decimal, currency as reported; charts must be
+  self-explanatory without a caption explaining how to read them; no emojis in titles; no owner labels
+  unless asked; trim wording, never drop numbers.
+- **Delivery:** keep old reports as an archive (don't migrate); keep MD (for LLM reading) and PDF
+  (for humans) distinct.

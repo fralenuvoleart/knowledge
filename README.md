@@ -7,7 +7,8 @@ and a decade are enough.
 
 | Path | Holds |
 |---|---|
-| `USER.md` | who I am, how I want to be worked with |
+| `USER.md` | global permanent rules (symlinked into DSH, Pi, and Claude Code) |
+| `FACTS.md` | shared operational facts (IDs, SSH ports, API limits, credential stores, repo traps) |
 | `projects/<repo>/` | four files per repository, carried over from the old `memory-bank/` folders |
 
 Each project folder holds the same four files:
@@ -22,9 +23,9 @@ That is the rule that stops the two from saying the same thing.
 
 ## How tools read it
 
-- `~/.dsh/AGENTS.md` names `USER.md` and tells the agent to read it first.
-- Each repository's `AGENTS.md` names its folder below.
-- Nothing here loads automatically. An agent opens a file when the task needs it.
+- `USER.md` is symlinked into each tool's native global slot (`~/.agents/AGENTS.md` for DSH, `~/.pi/agent/AGENTS.md` for Pi, `~/.claude/CLAUDE.md` for Claude Code), so it loads automatically everywhere.
+- `FACTS.md` and `projects/<repo>/` load on demand when a task needs them.
+- Each tool's built-in auto-memory (`mnemon/runtime/`, `~/.pi/agent/memory/`, `~/.claude/projects/*/memory/`) is treated as disposable local working cache — never as the source of truth for rules.
 
 ## The rule that keeps it working
 
