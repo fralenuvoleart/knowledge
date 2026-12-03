@@ -7,6 +7,7 @@ plugin `fralenuvole`.
 Shared environment facts (IDs, SSH ports, API limits, credential locations, repo traps, and
 on-demand GA4/GSC/Ads/Kinsta/Monday invocation when MCP isn't mounted) live in
 `~/code/knowledge/FACTS.md`. Project-specific context lives in `~/code/knowledge/projects/<repo>/`.
+**Before modifying any MCP, skill, rule, credential, or IDE config, read `~/code/knowledge/FACTS.md` first.**
 
 ## Communication
 
