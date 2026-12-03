@@ -9,7 +9,8 @@ mean something when we look at them.
 mnemon/
 ├── runtime/                  the global profile — USER.md and MEMORY.md, injected every turn
 ├── documents/                documents that are not tied to one project
-└── workspaces/<hash>/        one folder per project — holds that project's MEMORY.md
+├── data/                     Memory Spaces
+└── workspaces/<hash>/        legacy: per-project stores from before the global switch — empty, unused
 ```
 
 ## Everything is here, and how it got here
@@ -41,28 +42,29 @@ landed in the old place.
 Verified 2026-11-06 after restart: an entry written through the tool appeared in
 `runtime/USER.md` here, and `~/.mnemon` was then removed.
 
-## Which folder is which project
+## The legacy `workspaces/` folders
 
-The folder name is the **SHA-256 of the project's absolute path**, nothing else. To find one:
+The config runs `storageScope: custom` with `runtimeUserScope: global`, so there is **one**
+`MEMORY.md` (`runtime/`) and no per-project store. The two folders under `workspaces/` are leftovers
+from the per-workspace setup used before 2026-11-06: all four files in them are empty and nothing
+writes there. Their names are the SHA-256 of the project's absolute path, e.g.:
 
 ```sh
-printf '%s' /home/francesco/code/automations | sha256sum
+printf '%s' /home/francesco/Documents/deepseek-harness/default-workspace | sha256sum
 ```
 
-Known folders:
-
-| Folder | Project |
+| Folder | Was |
 |---|---|
 | `86a77cde59ff…` | `~/Documents/deepseek-harness/default-workspace` |
-| `d0e653c4f584…` | no registered workspace matches — most likely created while the storage location was being switched |
+| `d0e653c4f584…` | no registered workspace matches — created while the storage location was being switched |
 
 ## What is tracked in git
 
 Tracked — the readable half:
 
 - `runtime/USER.md`, `runtime/MEMORY.md`
-- `workspaces/*/runtime/USER.md`, `workspaces/*/runtime/MEMORY.md`
-- `workspaces/*/documents/**/*.md`
+- `documents/**/*.md`
+- the four empty `workspaces/*/runtime/*.md` leftovers (deletable with `git rm -r mnemon/workspaces`)
 
 Ignored — machine state (see `../.gitignore`):
 

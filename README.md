@@ -13,7 +13,7 @@ and a decade are enough.
 | `sites/<domain>.md` | per-site hot operational memory (≤ 80 lines, read every report run) + `<domain>-log.md` cold deploy/action archive |
 | `projects/<repo>/` | four files per repository, carried over from the old `memory-bank/` folders |
 | `prompts/` | reusable starter prompts with usage instructions (symlinked to `~/.pi/agent/prompts` for Pi) |
-| `skills/` | global, tool-agnostic skills (`brainstorm`, `humour`; symlinked into `~/.gemini/config/skills/` for Antigravity and `~/.agents/skills/` for Pi; not loaded by DSH). Repo-bound skills live in `~/code/automations/.agents/skills/` (loaded globally in Antigravity via `~/.gemini/config/skills.json`, in Pi via `~/.pi/agent/settings.json`, and in DSH via `~/.dsh/skills`) |
+| `skills/` | global, tool-agnostic skills (`brainstorm`, `humour`; symlinked into `~/.agents/skills/`, `~/.claude/skills/` and `~/.gemini/config/skills/`). `~/.agents/skills` is a discovery root for both DSH and Pi, so these load there too. Repo-bound skills live in `~/code/automations/.agents/skills/` (Antigravity via `~/.gemini/config/skills.json`, Pi via `~/.pi/agent/settings.json` `skills`, DSH via `~/.dsh/skills`). The Paseo `paseo*` skills are IDE-specific: that app installs its own copies into the same app skill dirs, and this repo does not track them |
 
 Each project folder holds the same four files:
 
