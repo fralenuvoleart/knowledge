@@ -12,7 +12,8 @@ and a decade are enough.
 | `BACKLOG.md` | single cross-project parking lot for deferred polish and mid-flight discoveries |
 | `sites/<domain>.md` | per-site hot operational memory (≤ 80 lines, read every report run) + `<domain>-log.md` cold deploy/action archive |
 | `projects/<repo>/` | four files per repository, carried over from the old `memory-bank/` folders |
-| `prompts/` | reusable starter prompts with usage instructions |
+| `prompts/` | reusable starter prompts with usage instructions (symlinked to `~/.pi/agent/prompts` for Pi) |
+| `skills/` | global, tool-agnostic skills (`brainstorm`, `humour`; symlinked into `~/.gemini/config/skills/` for Antigravity and `~/.agents/skills/` for Pi; not loaded by DSH). Repo-bound skills live in `~/code/automations/.agents/skills/` (loaded globally in Antigravity via `~/.gemini/config/skills.json`, in Pi via `~/.pi/agent/settings.json`, and in DSH via `~/.dsh/skills`) |
 
 Each project folder holds the same four files:
 

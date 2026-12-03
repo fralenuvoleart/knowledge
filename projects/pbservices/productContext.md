@@ -14,5 +14,4 @@ this one.
 | Reports | `~/Documents/Reports/pbservices.ge/` |
 | Code | `~/code/pbservices` |
 
-Related but **not** the default: `sc-domain:pbproperty.ge`, `pbnova.com`, `pbserver.kinsta.cloud`. None
-of those has a site profile yet.
+Related but **not** the default: `sc-domain:pbproperty.ge`, `pbnova.com`, `pbserver.kinsta.cloud`.

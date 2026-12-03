@@ -1,0 +1,14 @@
+{
+  "snapshot_date": "2026-11-30",
+  "source": "Google Trends (https://trends.google.com, Worldwide, Past 12 months: 2025-11-30 to 2026-11-29, Web Search)",
+  "note": "Latest week (2026-11-29) is provisional. EN terms checked for Georgia (country) vs US-state pollution via Interest by region.",
+  "terms": [
+    {"term": "georgia residence permit", "lang": "EN", "us_pollution": "No", "top_regions": "Georgia 100, NL 24, St. Helena 15", "apr": 44.5, "may": 58.2, "jun": 59.3, "jul": 37.3, "aug": 66.4, "sep": 41.8, "oct": 3.5, "nov": 0.5},
+    {"term": "individual entrepreneur georgia", "lang": "EN", "us_pollution": "No", "top_regions": "Georgia 100, NL 16, St. Helena 8", "apr": 48.5, "may": 80.2, "jun": 78.5, "jul": 50.5, "aug": 36.8, "sep": 22.8, "oct": 2.3, "nov": 0.5},
+    {"term": "company registration georgia", "lang": "EN", "us_pollution": "No", "top_regions": "Georgia 100, St. Helena 66, NL 33", "apr": 20.0, "may": 30.4, "jun": 40.3, "jul": 24.5, "aug": 23.8, "sep": 26.5, "oct": 6.3, "nov": 7.3},
+    {"term": "bank account in georgia", "lang": "EN", "us_pollution": "Partial", "top_regions": "St. Helena 100, Georgia 98, US 11", "apr": 24.5, "may": 32.4, "jun": 27.3, "jul": 17.0, "aug": 14.4, "sep": 26.0, "oct": 6.8, "nov": 5.3},
+    {"term": "open company in georgia", "lang": "EN", "us_pollution": "Significant", "top_regions": "Georgia 100, KR 37, US 37", "apr": 15.3, "may": 20.8, "jun": 18.3, "jul": 12.0, "aug": 7.6, "sep": 17.5, "oct": 2.5, "nov": 1.0},
+    {"term": "внж грузии", "lang": "RU", "us_pollution": "No", "top_regions": "Country-only (RU)", "apr": 66.0, "may": 49.4, "jun": 58.8, "jul": 76.0, "aug": 58.2, "sep": 57.5, "oct": 51.0, "nov": 42.3},
+    {"term": "ип в грузии", "lang": "RU", "us_pollution": "No", "top_regions": "Country-only (RU)", "apr": 26.3, "may": 30.0, "jun": 29.8, "jul": 44.3, "aug": 32.0, "sep": 27.3, "oct": 22.8, "nov": 25.8}
+  ]
+}
