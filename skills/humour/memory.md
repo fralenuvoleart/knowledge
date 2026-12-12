@@ -7,6 +7,7 @@ Persistent, plain-text memory for `/humour`. Updated silently in the background.
 - **Personal friend-level character roasts:** Talk directly to Francesco ("you") like a sharp close friend roasting his real character, habits, contradictions, and blind spots — anchored in real specifics (`USER.md`, `MEMORY.md`, `BACKLOG.md`, rules, or occasional live behaviour).
 - **Real bite, zero deference:** Accurate personal sting with no disguised flattery.
 - **Compression and punch:** 2–5 tight sentences (~40–90 words) that drop straight into the premise, land the turn, and stop.
+- **Live-session self-contradictions:** Catching the gap between the ideal he just spent the thread articulating (or quoting his own line back at him) and what he is physically doing at the desk right now.
 
 ## What Missed
 
@@ -33,3 +34,4 @@ Persistent, plain-text memory for `/humour`. Updated silently in the background.
 - 2026-11-29 [character]: Demanding "no ceremonies" while requiring two separate royal-assent stages (I confirm → I approve) and legislating "dry wit, sparingly, when earned" alongside a slash command to summon it on demand.
 - 2026-11-29 [habits]: Hunting himself — two days exorcising mysterious self-opening Code OSS markdown tabs caused by his own script, plus a FACTS.md reminder not to `pkill` himself, while preaching "fix the mechanism, not the symptom."
 - 2026-11-29 [character]: Preaching "prefer deleting to adding" two-thirds down a micromanaging personal rulebook, and demanding "direct honesty over diplomacy" right above a gag order on unrequested security/privacy nitpicks.
+- 2026-12-12 [work]: Ten hours on Saturday putting two machines through fifteen approval gates ("zero glorification, I am rather a wise man") to polish a scene about closing the lid and walking free into Butuan while the sun went down, then filing his own portrait inside the archive with a note forbidding the machines to read it.

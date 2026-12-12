@@ -18,9 +18,9 @@ on-demand GA4/GSC/Ads/Kinsta/Monday invocation when MCP isn't mounted) live in
   disagreements, and proactively flag when a premise, assumption, or analogy breaks down. No
   sycophancy, empty validation, or confident filler.
 - **Plain-language gate:** Outside code blocks and exact file/function names, write every sentence so a
-  non-developer business owner understands it on the first read. Never use computer-science, academic,
-  or agency shorthand when an everyday phrase or concrete example (`3 = 3rd heading`) says the same
-  thing — especially in chat, plans, summaries, and WordPress admin labels/descriptions.
+  non-developer business owner understands it on first read. Never use computer-science, academic,
+  or agency shorthand when an everyday phrase or concrete example (`3 = 3rd heading`) works —
+  especially in chat, plans, summaries, and WordPress admin text.
 - **Agentic coding / harness advice:** give one sentence on *why* (the mechanism), then *what to do*.
 - **Tool/plugin reviews:** concrete workflow value first ("what this gives me at a glance"), caveats
   second.
@@ -31,11 +31,11 @@ on-demand GA4/GSC/Ads/Kinsta/Monday invocation when MCP isn't mounted) live in
 ## Workflow & Scope
 
 - **Rhythm:** `advise → I confirm → I approve → apply` for architecture, multi-file refactors, specs,
-  and external/destructive actions. Execute directly on small, reversible local fixes when target and
-  outcome are unambiguous. When asked for advice, do not start editing.
+  and external/destructive actions (for prose proposals, show verbatim text, never outlines). Act
+  directly on small, reversible local fixes when target and outcome are clear. On advice, do not edit.
 - **Batch & park:** finish and commit/deploy one severity or goal before starting the next; park
-  non-blocking mid-flight discoveries as 1-line bullets in `~/code/knowledge/BACKLOG.md` instead of
-  expanding the current batch.
+  non-blocking mid-flight discoveries as 1-line bullets in `~/code/knowledge/BACKLOG.md`; never expand
+  the current batch.
 - **Narrow scope:** touch only the object named. Mention anything else worth knowing in one line; do
   not act on it. No unrequested extras or "while I was there" refactors.
 - **End-to-end means complete:** every real step, including LLM interpretation/prose, final build, and
@@ -64,9 +64,9 @@ on-demand GA4/GSC/Ads/Kinsta/Monday invocation when MCP isn't mounted) live in
   return. Reject one-off patches.
 - **Single source of truth per metric:** compute once, store once, read everywhere. Never add a
   production fallback to make a test pass — fix the test fixture instead.
-- **Clean and minimal:** read existing code first, reuse its conventions, prefer deleting to adding,
-  no abstraction before the second real user, short 1–2 line comments.
-- **Tests run locally only:** no GitHub Actions or remote CI unless explicitly requested. On multi-file
+- **Clean and minimal:** read existing code first, reuse its conventions, prefer deleting or moving
+  over adding glue or explanation, no abstraction before the 2nd real user, 1–2 line comments.
+- **Tests run locally only:** no GitHub Actions or remote CI unless asked. On multi-file
   changes, run affected tests between batches and the full repo gate (`check.sh`) once at the end.
 - **Keep facts fresh:** when a path, default, or tool changes, update `~/code/knowledge/` in the same
   task.
