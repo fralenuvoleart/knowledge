@@ -13,6 +13,7 @@ One fact, one place — update here when a path, port, limit, or default changes
 | Kinsta site | `d764a7a4-6dab-4b52-bc7a-9e6772c34fe2` ("pbservicesge") |
 | Site profile | `~/code/automations/.agents/skills/data-engine/config/sites/pbservices.ge.json` |
 | Reports | `~/Documents/Reports/pbservices.ge/` |
+| Semrush (3 projects + CSV drop-ins) | `~/code/knowledge/projects/pbservices/semrush.md` (CSVs in `~/Documents/Reports/pbservices.ge/semrush/`; MCP intentionally off) |
 | Monday.com default board | `18392721321` (workspace "PB SERVICES", id `5131062`) |
 | Own cache warmer IP | `193.122.108.213` (not a bot) |
 
@@ -38,6 +39,7 @@ Other sites exist (`sc-domain:pbproperty.ge`, `pbproperty`, `pbnova.com`, `pbser
 ## Skills & On-Demand Connections
 
 - **Centralized skills & prompts:** `~/code/automations/.agents/skills/` is the single source of truth for repo skills (registered globally in Antigravity via `~/.gemini/config/skills.json`, in Pi via `~/.pi/agent/settings.json` `skills`, and in DSH via `~/.dsh/skills`). Global skills (`~/code/knowledge/skills/`) are symlinked into `~/.gemini/config/skills/` (Antigravity) and `~/.agents/skills/` (Pi). `~/code/knowledge/prompts/` is symlinked to `~/.pi/agent/prompts`.
+- **Global Antigravity hooks:** `~/.gemini/config/hooks.json` runs `~/.gemini/config/hooks/plain-language-gate.sh` once per tool-using turn (`PreInvocation`, `invocationNum === 1`) to enforce plain-English translation of tool findings before replying.
 - **On-demand MCP runner (from any repo, when MCP isn't mounted):** neither Antigravity (`~/.gemini/config/mcp_config.json` = `{}`) nor Pi mounts global MCP servers; `~/code/automations/.mcp.json` holds the 6 servers (5 Google/Kinsta + `open-seo-crawler`, lazily mounted by `pi-mcp-adapter` inside `automations`). From any repo, call `MCPClients().call(server, tool, args)` in `~/code/automations/.agents/skills/data-engine/scripts/mcp_client.py` using `~/code/automations/.venv/bin/python` for `kinsta`, `search-console`, `analytics`, `google-ads`, `google-ads-planner`, or `open-seo-crawler` (requires the local app running on `http://127.0.0.1:5002`). It reads `~/code/automations/.mcp.json`, spawns only the requested server, and exits. Cached tool schemas: `~/code/automations/.agents/skills/data-engine/tool-schemas.json`. (Shared data layer = the `data-engine` skill, formerly the top-level `seo` folder, moved 2026-12-02.)
 - **Monday.com:** GraphQL API with `MONDAY_TOKEN` in `~/.config/automations/credentials.env` (canonical for AGY and Pi; MCP `monday` filtered by `~/.dsh/connectors/monday-tools.json` exists in DSH only).
 - **Respond.io:** Developer API (`https://api.respond.io/v2`) with `RESPOND_IO_TOKEN` in `~/.config/automations/credentials.env` (spaceId `449441`).

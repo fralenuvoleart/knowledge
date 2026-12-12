@@ -12,10 +12,8 @@
 - **Geo-IP sanity check:** When a top visitor country does not match Georgia/target markets, cross-check the ASN/org before calling it human traffic (US/EU hosting ASNs indicate proxies, CDNs, or scrapers).
 
 ## Active Deploy & Baseline Notes
-- **2026-11-27 cumulative deploy warmup:** Autoptimize + Kinsta caches were flushed and the warmer launched on 27 Nov. Expect slower loads and lower cache HIT on **27 Nov** (normal warmup, not a regression); 7-day RUM windows mix pre/post-deploy traffic until **4 Dec 2026**. *(Retire after 5 Dec 2026.)*
 - **Third-party scripts (verified 2026-11-27):** Microsoft Clarity is **removed**; Yandex Metrica runs the **lightweight version**. Do not attribute slowness or INP issues to Clarity — if Clarity still appears in RUM/JS errors, flag it as stale cached HTML or a leftover tag.
 - **Frontend baseline (verified 2026-11-27):** Greenshift CSS merged to top, duplicate inline styles removed across 128 posts (+ 2 `fralenuvole` guards), and corrupted Greenshift serialized DB values cleaned. Measured post-deploy homepage: HTML **482 KB** (62 KB gz, -32%), **71 assets** (-30%), INP **32 ms** (-90% vs. 200 ms).
-- **URL & link cleanup (verified 2026-11-27):** Misspelled EN URLs fixed across 26 YMYL posts, duplicate posts cleaned with 301 redirects, 9 EN and 12 RU internal links updated. Expect short-term 301 traffic on old slugs; flag only unredirected 404s. *(Retire after 11 Dec 2026.)*
 
 ## Active Infrastructure & Lessons Learned
 - **Origin-only warming gap (open):** The Sevalla cache warmer (`SevallaCacheWarmer/1.0`) warms **Kinsta origin cache only**, not Cloudflare edge PoPs. A multi-region edge warmer (top 20–30 URLs after purge) is in the pipeline — never assume a post-purge origin warm also warmed regional edge caches.

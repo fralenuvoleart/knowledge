@@ -8,6 +8,7 @@ and a decade are enough.
 | Path | Holds |
 |---|---|
 | `USER.md` | global permanent rules (symlinked into DSH, Pi, Claude Code, and Antigravity) |
+| `FRALENUVOLE-PORTRAIT.md` | *Fralenuvole* — personal portrait drawn from this archive (for reading, not loaded by tools) |
 | `FACTS.md` | shared operational facts (IDs, SSH ports, API limits, credential stores, repo traps) |
 | `BACKLOG.md` | single cross-project parking lot for deferred polish and mid-flight discoveries |
 | `sites/<domain>.md` | per-site hot operational memory (≤ 80 lines, read every report run) + `<domain>-log.md` cold deploy/action archive |

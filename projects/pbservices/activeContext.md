@@ -1,15 +1,16 @@
 # Active Context
 
-**As of 2026-12-01**
+**As of 2026-12-11**
 
 ## Active Strategy — Holistic 2026 SEO/GEO Strategy for pbservices.ge - EN (LOCKED)
 
 - **Master Strategy & Execution Tracker (Source of Truth):** `~/Documents/Reports/pbservices.ge/seo-strategy-2026-12/Holistic-2026-SEO-GEO-Strategy-pbservices.ge-EN.md`
 - **Owner Summary (1–2 page PDF + MD):** `~/Documents/Reports/pbservices.ge/seo-strategy-2026-12/Summary-SEO-GEO-Strategy-pbservices.ge-EN.pdf`
-- **Live Task & KPI Tracker (Google Sheet):** `https://docs.google.com/spreadsheets/d/1AWvV2TcWOV33EZOkvPc_VLA9BWWDPeB1ogC-lX10fjk/edit` (tabs: `SEO Tasks`, `SEO KPIs`)
+- **Live Task & KPI Tracker (Google Sheet):** `https://docs.google.com/spreadsheets/d/1AWvV2TcWOV33EZOkvPc_VLA9BWWDPeB1ogC-lX10fjk/edit` (tabs: `SEO Tasks`, `GEO Tasks`, `SEO KPIs`, `Scored Posts`)
+- **Semrush Setup & Baseline Exports:** `~/code/knowledge/projects/pbservices/semrush.md` (raw CSV drop-ins under `~/Documents/Reports/pbservices.ge/semrush/`)
 - **Frozen Baseline, Findings & Adversarial Log:** `~/Documents/Reports/pbservices.ge/seo-strategy-2026-12/baseline/` (`BASELINE.md`, `FINDINGS.md`, `ADVERSARIAL_AUDIT.md`)
 - **Decision:** On-page/schema/entity **GEO is integrated inside the 3-week SEO sprint** (single edit pass per page); AI citation tracking (`20` prompts × `3+` runs/engine) launches in Week 3; strictly off-site authority (`+15` GBP reviews + `10` directory/article placements) runs **last**, after all on-site work finishes.
-- **Current Status:** **LOCKED `2026-12-01`** (`1 / 22` core tasks done: **`Y0` YMYL Compliance Pass completed `2026-11-29`**) — ready to start remaining **Week 1** tasks (Attribution fix + Monday URL test + click-ID/SERP tests + WAF/Bing/15 301s + Competitor SERP Gap + pre-register Treated/Control URL lists), Week 2 CRO + Wave 1 (Bank Account, IE), Week 3 Wave 2 (Company + non-legal Work Permit) + AI Panel + Regression Gates. Off-site authority (`O1`), Work Permit net-new legal claims (Wk 4), Wave 3, HTML trim, and RU/AR/ZH sit in `Backlog`.
+- **Current Status:** **`13 / 13` core tasks Done (`100.0%`), plus `M3`/`M4` Closed, `C1` Closed/Ruled Out (`2026-12-07`), `C2` Done live (`2026-12-08`), `R1` Done (`2026-12-08`), `W1` & `W2` Done live (`2026-12-08`), `W3` Done live (`2026-12-10`), `W4` Done live (`2026-12-11`, both Work Permit & Visa/Residency services), and Backlog `P4` Done (`O2` & `M6` Done)** — the entire 3-week EN SEO/GEO sprint is complete. **`GEO Tasks`** holds `G01–G08` (`4 / 8` Fixed: `G03` via `C2`, `G02`/`G04`/`G08` across `W1–W4`; `G01` pricing skipped per owner; `G05` awaits `O1` GBP reviews; `G06–G07` in Backlog). Off-site authority (`O1`), Work Permit net-new legal tables (`P1`), Wave 3 (`P2`), HTML trim, and RU/AR/ZH SEO sit in `Backlog`.
 
 ## Running by itself
 
