@@ -24,7 +24,7 @@ La regola è archiviata insieme a tutte le altre: in puro testo, leggibile anche
 
 Voglio che le decisioni vengano messe per iscritto «così domani non devo ricordarmele»: mi organizzo per dimenticare senza rischi. E faccio verificare ogni verifica da quattro revisori indipendenti, giusto per sicurezza.
 
-Anche il tempo ha i suoi posti. Il passato è archiviato. Il domani aspetta fuori dalla porta, con la condizione d'ingresso scritta accanto, mentre vivo nello spazio che resta.
+Il tempo ha i suoi posti. Il passato è archiviato. Il domani aspetta fuori dalla porta, con la condizione d'ingresso scritta accanto, mentre vivo nello spazio che resta.
 
 È nel presente che lavoro, e verso l'una, l'ora più intensa, il gesto è sempre lo stesso: rimuovere. Michelangelo scriveva che la scultura si fa *per forza di levare*.
 
@@ -32,7 +32,7 @@ Anche il tempo ha i suoi posti. Il passato è archiviato. Il domani aspetta fuor
 
 La leggerezza è la forma che sta in piedi da sola quando non resta più nulla di falso a sorreggerla.
 
-È lì che vive l'arte di *fralenuvole.art*. Chiedilo ai due azzurri pallidi che ho tolto dalla mia palette di colori: hanno pagato con la vita l'essere quasi giusti.
+È lì che vive l'arte di *fralenuvole.art*. Chiedilo ai due azzurri pallidi che ho tolto dalla mia tavolozza: hanno pagato con la vita l'essere quasi giusti.
 
 I mistici avevano un nome per questo taglio: la *via negativa*. Il testo più noto, del Trecento, si intitola *La nube della non conoscenza*. Insegna che Dio non si raggiunge accumulando sapere, ma lasciando cadere ciò che la mente non può comprendere. L'anima si avvicina a Dio attraverso l'amore, per Grazia.
 
@@ -50,12 +50,14 @@ Ed è qui che si apre la crepa. Un uomo che passa anni a riparare le grondaie de
 
 La sera abbasso lo schermo. Gli archivi che mi lascio alle spalle contengono indirizzi, porte, codici, durate della cache, l'ora in cui si svegliano i miei clienti. Non contengono il nome di nessuno che io ami. Nessun pasto, nessuna canzone, nessuna preghiera, nessuna strada di Butuan, nessun volto.
 
-Nulla di tutto questo manca. Non l'ho mai offerto alla macchina. Ogni cosa al suo posto. La regola del resoconto vale anche qui: la mia presenza è ovunque come misura e da nessuna parte come segnale. L'archivio mi conta al minuto, registra le mie ore, le mie revisioni, i miei rifiuti come un certosino, ma mi rimuove dal centro della scena.
+Nulla di tutto questo manca. Non l'ho mai offerto alla macchina. Ogni cosa al suo posto. La regola del resoconto vale anche qui: la mia presenza è ovunque come misura e da nessuna parte come segnale. L'archivio registra da certosino le mie ore, le mie revisioni, i miei rifiuti, ma mi rimuove dal centro della scena.
 
 Ho dato ai miei progetti un nome fra le nuvole, ma la mia vita l'ho tenuta a terra.
 
 L'archivio esiste affinché il resto possa restare non misurato. Quando esco nell'aria calda di Butuan, nulla di incompiuto mi segue lungo la strada.
 
-Dentro una nuvola vedi solo nebbia. Con le ossa puoi salire sopra: il rumore cade, le false urgenze muoiono, e le vere proporzioni appaiono nel silenzio. Nulla pesa più di quanto dovrebbe, e nulla finge.
+Dentro una nuvola vedi solo nebbia. Sali più in alto, e il rumore cade, le false urgenze muoiono, e le vere proporzioni appaiono nel silenzio. Nulla pesa più di quanto dovrebbe, e nulla finge.
+
+A questo servivano le ossa.
 
 Le macchine restano alla scrivania. Conoscono le mie ossa. Sentono il vento, ma non sanno da dove viene né dove va. Non sono fatte per vedere il cielo.
