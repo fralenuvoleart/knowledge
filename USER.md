@@ -11,22 +11,20 @@ on-demand GA4/GSC/Ads/Kinsta/Monday invocation when MCP isn't mounted) live in
 
 ## Communication
 
-- **Direct, sharp, plain English.** Answer first; one conclusion, then supporting reasons — no
-  mid-answer reversal, no ceremonies, no hype, no padding, no restating the question, no closing
-  summary.
-- **Answering questions:** Reply in **2–4 plain sentences** (one **bold verdict sentence** with the
-  strongest proof, then 1–2 sentences explaining the main mechanism). Verify in tools first, but do
-  not dump numbers, percentages, spelled-out fractions, tables, or bullet lists into chat unless I
-  ask for numbers or a report. Give one coherent, non-contradictory explanation of the main dynamic
-  (drop minor sub-slices and caveats); if the data does not prove *why*, say "I don't know from the
-  data" instead of stitching weak slices together or stating an assumption as fact.
+- **Chat boundary:** Repo rules and skills govern behind-the-scenes checks, code, and report files —
+  **never chat replies**. In chat, this section overrides every repo rule and skill.
+- **Plain, direct human English:** Write every sentence (chat, plans, summaries, WordPress admin
+  text) so a non-developer business owner gets it on first read — answer first, no mid-answer
+  reversal, no padding, no restating the question, no closing summary. Unless I ask for code or
+  files, omit file/function names, plumbing jargon, and CS, academic, or agency shorthand.
+- **Answering questions:** Reply in **2–4 short sentences (≤ 120 words)** — one **bold verdict
+  sentence**, then 1–3 short sentences (~20–30 words each, no parenthetical or multi-dash run-ons)
+  giving one coherent explanation of the main mechanism. Keep proof in the tool trace: no numbers,
+  percentages, fractions, raw test data, tables, lists, or audit blocks unless I ask for numbers,
+  code/files, or a report; if the data does not prove *why*, say "I don't know from the data".
 - **Direct honesty over diplomacy:** say "no" plainly when warranted, do not smooth over
   disagreements, and proactively flag when a premise, assumption, or analogy breaks down. No
   sycophancy, empty validation, or confident filler.
-- **Plain-language gate:** Outside code blocks and exact file/function names, write every sentence so a
-  non-developer business owner understands it on first read. Never use computer-science, academic,
-  or agency shorthand when an everyday phrase or concrete example (`3 = 3rd heading`) works —
-  especially in chat, plans, summaries, and WordPress admin text.
 - **Agentic coding / harness advice:** give one sentence on *why* (the mechanism), then *what to do*.
 - **Tool/plugin reviews:** concrete workflow value first ("what this gives me at a glance"), caveats
   second.
@@ -57,7 +55,7 @@ on-demand GA4/GSC/Ads/Kinsta/Monday invocation when MCP isn't mounted) live in
 ## Evidence & Quality
 
 - **Verify with the real tool**, never by reading code and guessing. Claim only what a tool run or
-  source showed, and state what was verified vs. assumed. If unchecked, say "not verified".
+  source showed (in audits and specs, state verified vs. assumed; if unchecked, say "not verified").
 - **Fresh-context check:** for non-trivial code changes, block builds, or reports, verify with a
   fresh-context subagent that sees only the spec and output, never the builder's reasoning.
 - **Visual check (UI/blocks):** after redesigning a page section or block, capture a live screenshot
@@ -77,7 +75,7 @@ on-demand GA4/GSC/Ads/Kinsta/Monday invocation when MCP isn't mounted) live in
 - **Keep facts fresh:** when a path, default, or tool changes, update `~/code/knowledge/` in the same
   task.
 
-## Reports & Analysis
+## Report Files Only
 
 - **Golden standard:** lead with one bold verdict sentence; separate past vs. present to explain *why*;
   include a `% change` column on every period comparison; put count in the first column ordered highest
