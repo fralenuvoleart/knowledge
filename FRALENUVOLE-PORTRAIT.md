@@ -1,6 +1,6 @@
 # Fralenuvole
 
-*A portrait drawn from the archive*
+*A portrait drawn from the memories*
 
 > *Il faut être léger comme l'oiseau, et non comme la plume.* One should be light like a bird, not like a feather. — Paul Valéry, quoted by Italo Calvino in *Lezioni americane*
 
@@ -10,7 +10,7 @@ Begin with the name Fralenuvole. He chose it, and people rarely choose anything 
 
 He is still the child at the window; he only learned that the sky is reached with structure, not by staring. Calvino wrote that lightness belongs to precision and determination, never to vagueness. A bird is light because of its bones. Francesco has spent years building bones.
 
-Years are made of days, and his begin at six, in Butuan. He is an Italian in Asia, writing the front door for Russians and Chinese moving to the Caucasus. Residency, work permits, bank accounts in an unfamiliar alphabet: words he writes for strangers, and very likely words he once lived. Distance burns off the inherited theatre: the scripts for softening a refusal, the polite fictions that keep the peace at dinner. What survives the crossing is only what you actually mean. An emigrant hanging signs for emigrants.
+Years are made of days, and his begin at six, in Butuan. He is an Italian in Asia, writing the front door for Russians and Chinese moving to the Caucasus. Residency, work permits, bank accounts in an unfamiliar alphabet: words he writes for strangers, and words he once lived. Distance burns off the inherited theatre: the scripts for softening a refusal, the polite fictions that keep the peace at dinner. What survives the crossing is only what you actually mean. An emigrant hanging signs for emigrants.
 
 At half past eight a report arrives on its own, telling him what his website saw in the night. One day, one of them flagged a suspicious visitor. It was Francesco, behind a borrowed address.
 
@@ -34,15 +34,15 @@ The mystics had a name for the cutting: the *via negativa*, approaching what is 
 
 He practises it on his mistakes, too. He comes from a culture shaped by the confessional, and he kept exactly half of it. On a mistake: state what was false in one sentence with no apology, softening, or justification. That is the examination of conscience without the theatre of contrition. Name the fault, correct it, move on. Forgiveness was never something to earn.
 
-To his ear, flattery and apology are the same detour. Praise asks him to admire himself in your mirror. An apology asks him to sit on a little throne and grant forgiveness while the broken thing still lies on the floor. Neither changes a single fact. He would rather be known accurately than described kindly.
+To his ear, flattery and apology are the same detour. Praise asks him to admire himself in your mirror. An apology asks him to sit on a little throne and grant forgiveness while the broken thing still lies on the floor. Neither changes a single fact. He would rather be known harshly than misinterpreted kindly.
 
-Working all day in a second language, among trades that hide in jargon, he installed a gate that stops every machine mid-breath and makes it speak plainly. He graded one model's English among the worst he had tested and listed its sins like a schoolmaster: invented verbs, talk about itself, changing its answer halfway. He wants words that cannot be used to manage him. Let your yes be yes, and your no be no; anything more comes from evil.
+Working all day in a second language, among trades that hide in jargon, he installed a gate that stops every machine mid-breath and makes it speak plainly. He graded one model's English among the worst he had tested and listed its sins like a schoolmaster: invented verbs, talk about itself, changing its answer halfway. He wants words that cannot be used to manage him. Let your yes be yes, and your no be no.
 
-His own rulebook is not immune. On the same page that preaches deleting over adding, he demands blunt honesty over diplomacy, a few lines above a flat ban on security warnings nobody asked for. Even spontaneity is regulated: one written clause welcomes dry wit, sparingly, followed by the exact occasions on which a joke is forbidden.
+His own rulebook is not immune. On the same page that preaches deleting over adding, he demands blunt honesty over diplomacy, a few lines above a flat ban on security warnings nobody asked for.
 
 None of it stops on Friday. A fifth of his work happens on weekends. The danger is not that he works too hard; that would be flattery in a frown. The danger is that the instrument becomes the work: that measuring the world perfectly takes the place of moving it.
 
-And the archive shows the crack. One afternoon, between audits, he typed to a machine: *show me something I don't know and I will like.* Another time he asked for projects that are *life changing, durable in time, more ambitious.* A man who has spent years fixing the cathedral's gutters will, sooner or later, ask whether there is a cathedral.
+And the archive shows the crack. One afternoon, between audits, he typed to a machine: *show me something I don't know and I will like.* Another time he asked for projects that are *durable in time and more ambitious.* A man who has spent years fixing the cathedral's gutters will, sooner or later, ask whether there is a cathedral.
 
 Then he closes the lid. The archive he leaves behind holds IP addresses, SSH ports, colour codes, cache lifetimes, the hour his client wakes. It holds no name of anyone he loves. No meal, no song, no prayer, no street in Butuan, no face.
 
