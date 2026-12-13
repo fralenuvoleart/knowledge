@@ -44,9 +44,9 @@ Lavorando tutto il giorno in una seconda lingua, ho installato un cancello che f
 
 Ma anche il mio togliere a volte si contraddice. Nella stessa pagina che lo predica, ho aggiunto una riga per pretendere franchezza e un'altra per vietare gli avvisi non richiesti.
 
-Il pericolo non è di lavorare troppo: è che lo strumento lentamente e inesorabilmente mi sostituisca. Che diventi me.
+Il pericolo non è che la macchina ci sostituisca: è che lo strumento atrofizzi lentamente ciò che in noi è umano.
 
-Ed è qui che si apre la crepa. Un uomo che passa anni a riparare le grondaie della cattedrale, un giorno, potrebbe chiedersi se ci sia ancora la cattedrale.
+Un uomo che passa anni a cesellare i fregi della cattedrale, un giorno, potrebbe chiedersi se ci sia ancora la cattedrale. Come ricevere in dono un'anfora colma d'acqua, e levigarne la forma senza mai versarla.
 
 La sera abbasso lo schermo. Gli archivi che mi lascio alle spalle contengono indirizzi, porte, codici, durate della cache, l'ora in cui si svegliano i miei clienti. Non contengono il nome di nessuno che io ami. Nessun pasto, nessuna canzone, nessuna preghiera, nessuna strada di Butuan, nessun volto.
 
