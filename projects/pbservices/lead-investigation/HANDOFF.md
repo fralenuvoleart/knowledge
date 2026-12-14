@@ -1,102 +1,159 @@
-# Handoff — `pbservices.ge` Lead Investigation
+# Canonical Source of Truth & Handoff — `pbservices.ge` Lead Investigation
 
-**Date:** `2026-12-01` | **Scope:** Ongoing lead-decline investigation for `pbservices.ge` (investigation & client follow-ups only — skill code refactors are separate).
-**Primary Reference:** `/home/francesco/code/knowledge/projects/pbservices/lead-investigation/BASELINE.2026-11-30.md`
+**Last Reconciled:** `2026-12-14` | **Coverage:** `Mar 1 – Dec 14, 2026` (all old baselines & Nov/Dec contradictions merged and retired; supersedes `BASELINE.2026-11-30.md` and Nov 11–23 notes).
 
----
-
-## 0. Folder Contents (start here)
-| File | Purpose |
-|---|---|
-| `HANDOFF.md` | This file — current verified ground truth, next steps, working rules |
-| `SPECS.md` | Approved spec for the `lead-investigation` skill rebuild (5 batches; Batch 1 next) |
-| `BASELINE.2026-11-30.md` | Frozen reference baseline (Jul–Nov 2026) and analytical standard |
-| `monday_export_2026-11-21.csv` | Monday baseline CSV (skill `--baseline-csv` auto-discovery; `marketing-analysis` site config) |
-| `2026-11-13_10-25-13_pbservices1254.xlsx`, `2026-11-13_14-28-33_pbservices1254.xlsx`, `2026-11-30_pbservices1254_nov.csv` | Yandex Direct exports (skill drop-in dir; `SPECS.md` §2.2 / §7 fixtures) |
-| `trends_2026-11-30.json` | Google Trends snapshot (skill drop-in; refresh when `> 7` days old) |
-
+**Canonical Files & Snapshots:**
+- **Latest Business-Owner Deliverable Report (MD + PDF):**
+  - `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/MD/lead_investigation_20261214.md`
+  - `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/PDF/lead_investigation_20261214.pdf`
+- **v3 Automated Skill & Engineering Spec (`ALL GREEN`, 165 tests):**
+  - Skill: `/home/francesco/code/automations/.agents/skills/lead-investigation/`
+  - Spec: `/home/francesco/code/knowledge/projects/pbservices/lead-investigation/SPECS.md`
+- **Permanent Dec 12–14 Raw Audit Snapshots (`audit_20261214/`):**
+  - `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/audit_20261214/` (`monday_aug_dec_full_with_flags_20261214.json`, `monday_merged_20261214.json`, `respond_io_merged_20261214.json`, `ga4_form_audit_20261214.json`, `wp_wsf_live_20261214.json`, `yandex_agency_report_20261119.xlsx`, `lost_lead_855_20261208.json`, plus Dec 12 GSC & Google Ads JSON pulls).
+- **Pipeline Drop-in Directory Warning:** `/home/francesco/code/knowledge/projects/pbservices/lead-investigation/` is `DEFAULT_DROPIN_DIR` in `run_audit.py` (auto-globs raw Yandex Direct Campaign/Report Wizard `.xlsx`/`.csv` and `trends_*.json`). Never place custom agency summary workbooks (such as `yandex_agency_report_20261119.xlsx`) inside this folder; keep them in `audit_<YYYYMMDD>/`.
 
 ---
 
-## 1. Current Verified Ground Truth (`Jul – Nov 2026`, Cross-Checked Across 7 Sources)
+## 1. Verified Historical & Current Lead Trajectory (`Mar – Dec 14, 2026`)
 
-Sources verified: **Monday.com** (board `18392721321`), **Respond.io API** (`RESPOND_IO_TOKEN` in `~/.config/automations/credentials.env`, space `449441`), **GA4** (`353738640`, `Asia/Tbilisi`), **GSC** (`https://pbservices.ge/`), **Google Ads** (`5963609731`), **Yandex Direct** (Nov 29 export), **Google Trends** (Nov 30 disambiguated snapshot), and **Website Analysis RUM** (`23–29 Nov`).
+**Sources cross-verified:** Monday.com (`18392721321` + `activity_logs`), Respond.io API (space `449441`), GA4 (`353738640`, `Asia/Tbilisi`), GSC (`https://pbservices.ge/`), Google Ads API (`5963609731`) + Aimers Dashboard (`reports.aimers.io`), Yandex Direct Wizard exports + Agency Workbook (`Mar 2025 – Nov 19, 2026`), Google Trends, Live WordPress / WS Form DB (`wp_wsf_form`, `wp_wsf_submit`, `wp_wsf_form_stat`), Kinsta logs, and 33-day `fralenuvole` RUM beacon logs (`Nov 12 – Dec 14, 2026`).
 
-### A. Integrately Empty-PIN Bug Resolved (Explains ~Half of Apparent Monday Drop)
-- **What happened:** On **Oct 23**, new PIN-based WA/TG tracking rolled out. Whenever a WhatsApp or Telegram chat arrived **without a PIN** (direct/off-site chats or deleted PIN), Integrately matched the empty `Reference ID` against existing empty-PIN rows and overwrote them instead of creating new Monday items.
-- **Proof from Respond.io API:**
-  - `WhatsApp` contacts (`Sep 22–Oct 22` → `Oct 23–Nov 23`): **`220 → 218` (`-0.9%` — completely flat)**.
-  - `Telegram` contacts: **`28 → 115`** (recovered from a late-Sep outage).
-  - **Missing from Monday (`Oct 22 – Dec 1`):** **`173` total** — **`119` WhatsApp** (`116` No PIN, `3` Has PIN; `88` in `Nov 1–29` = `+21.2/wk`) + **`54` Telegram** (`54/54` No PIN; `38` in `Nov 1–29` = `+9.2/wk`).
-- **Status (COMPLETED `2026-12-01`):**
-  - Integrately empty-PIN exception verified live on Monday (`13681906538` WA + `13681881389` TG created cleanly on `2026-12-01`).
-  - **Monday backfill completed & verified live** on board `18392721321` (`Current Clients 2026`, `Channel of Aquisition = Backlog`): **`160` clean items** (`116` WA + `44` TG; `40` in Oct + `120` in Nov; `2` test run + `158` batch; `0` duplicate phones/emails). **`13` rows excluded** (`9` already in Monday + `4` obvious spam / Instagram OTP). Receipt: `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/backfill_receipt_20261201.csv`.
-  - **Clobbered row cleaned:** Monday item `13124273767` (`Max iSF (copy)`) stripped of the prepended `Follow-up from Webform` overwrites and restored to its original `TAO SUN` / `Telegram` / IE & Work Permit inquiry.
-  - Source CSVs retained at:
-    - `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/missing_monday_whatsapp_20261201.csv` (`119` rows)
-    - `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/missing_monday_telegram_20261201.csv` (`54` rows)
+### A. Full-Board Macro Context & Dec 1 Integrately Empty-PIN Backfill
+- **Historical All-Leads Daily Pace (Monday Board `18392721321`):** `Apr: 26.7/d` | `May: 24.1/d` | `Jun: 24.4/d` | `Jul: 25.8/d` (`180.4/wk`) | `Aug: 26.6/d` (`186.5/wk`) | `Sep: 28.0/d` (`196.0–204.0/wk`, peak week `Sep 14–20 = 32.3/d`) | `Mar–Aug reference: 180.7/wk`.
+- **Integrately Oct 23 – Nov 30 Empty-PIN Overwrite Bug (Fixed & Backfilled `2026-12-01`):**
+  - From Oct 23 to Nov 30, when `Reference ID` (PIN) was empty on Respond.io WhatsApp/Telegram contacts, Integrately matched and overwrote existing empty-PIN Monday rows instead of creating new items.
+  - On `2026-12-01`, **`160` clean items** (`Channel of Aquisition = Backlog`; `156` in `Oct 22–Nov 30`: `113` WA + `43` TG; `backfill_receipt_20261201.csv`) were backfilled to Monday, lifting November all-channel volume from `129.4/wk` raw (`-34.0%` vs Sep) to **`162.2/wk` (`~23.2/d`, `-20.6%` vs Sep `204/wk`, `-13.1%` vs Aug, `-10.2%` vs Mar–Aug `180.7/wk`)**.
 
-### B. True Business Lead Reality (After Accounting for the `+30.4/wk` Nov Sync Gap)
-- **Raw Monday (before backfill):** `Jul 180.4/wk` (`25.8/d`) → `Aug 186.5/wk` (`26.6/d`) → `Sep 196.0/wk` (`28.0/d`, peak wk `W38` `32.3/d`) → `Oct 156.0/wk` (`22.3/d`) → `Nov 129.4/wk` (`18.5/d`, `-34.0%` vs. Sep / `-30.6%` vs. Aug).
-- **True Nov volume (backfilled):** `129.4 + 30.4` = **`~159.8/wk` (`~22.8/d`)** *(or `~155/wk` / `~22/d` after ~10–15% spam review)*.
-  - **True `Sep → Nov` drop:** **`~-18.5%` to `-21%`** (not `-34%`).
-  - **True `Aug → Nov` drop:** **`~-14.3%` to `-17%`** (not `-30.6%`).
+### B. Clean Customer Webform Series (`Website CTA = Webform`, `date4`, Excl. `*@pbservices.ge`)
 
-### C. True Drivers of the Remaining Real Drop (`Sep → Nov`, Gross Real Drop = `-44/wk`)
-1. **Google Organic / SEO — down `~38–45%` (`-16.8/wk`, `~38%` of real gross drop, #1 real loss):**
-   - **Wave 1 (`Sep → early Nov`, pre-Nov 10):** `-30%` Organic leads (`43 → 30/wk`), following Google's Sep 24–Oct 8 Spam Update (`W39` `-20.4%` imp) and cooling demand.
-   - **Wave 2 — Direct Hit by Google's November 2026 Core Update (`Nov 10 – Nov 24`):** exact timing match — GSC flat for 7 weeks (`W39–W45`, `67k–71k` imp, AvgPos `8.2–8.7`), then collapsed in `W45 → W48` (`1,337 → 561` clicks **`-58.0%`**, AvgPos `8.51 → 13.81`).
-   - **`2 × 2` YMYL vs. Non-YMYL proof (`W45 → W48`):** across `45` YMYL legal/banking/tax pages (`34` RU + `11` EN), clicks fell **`~2×` harder** (`-78%` RU, `-68%` EN) than lifestyle posts (`-52%` RU, `-31%` EN). Directly corroborated by Francesco's **28-page audit confirming `326` factual inaccuracies** (all `326` YMYL fixes have just been rolled out; Google pre-announced a **December 2026 Core Update**).
-   - **Brand vs. Non-Brand:** Brand clicks held steady (`Aug 42 → Nov 50/wk`, `+19%`); entire SEO loss is non-brand discovery.
-2. **Yandex Ads — down `~44–48%` (`-12.1/wk`, `~28%` of real gross drop, #2 real loss) [AUDITED `2026-12-01`]:**
-   - **Two earlier assumptions disproved:** Campaign `118620449` (`pbservices.ge от 14.03.25`, Campaign Wizard / pay-per-conversion) did **not** go inactive in Nov (GA4 logs `W44: 86`, `W45: 112`, `W46: 87`, `W47: 54`, `W48: 58` sessions; omitted from Nov 30 CSV only because Campaign Wizard is exported separately). And `0` conversions in `2026-11-30_pbservices1254_nov.csv` is a Report Wizard **export artifact** (no Metrika goal selected) — `2026-11-13_10-25-13_pbservices1254.xlsx` proves **`36` conversions on Nov 1–12** (`15` in `118290239`, `21` in `711062809`) plus **`9`** in `118620449` (`Nov 1–11`).
-   - **Real root cause:** `118620449` fell **`-87.8%` Sep → Nov** (`643.3 → 78.2/wk`; Webforms `7.0 → 2.1/wk` `-70.0%`, WA `11.9 → 1.4/wk` `-88.2%`, TG `8.2 → 0.5/wk` `-94.2%`, engagement `27.0% → 50.1%`), cliffing in **W40 (early Oct)** when four countries that produced **90%+ of its Sep conversions** vanished across `yandex/cpc`: **Azerbaijan** (`-97.6%`), **Iran** (`-99.0%`), **Kazakhstan** (`-89.2%`), **France** (`-95.5%`), while Georgia (`+25.6%`), Russia (`+21.8%`), and Belarus (`+35.8%`) all grew. UI check still needed: confirm whether those 4 geos were intentionally excluded around Oct 1 and re-export Nov 1–30 with Metrika goal selected.
-3. **External Search Demand — down `~20–35%` (cross-channel macro driver):**
-   - Unbiased exhaustive GSC sign test (`pos ≤ 10`, `AugImp ≥ 10/wk`, flat/improved rank, `n = 66`): **`48` down vs. `18` up (`72.7%` declined, `p < 0.0003`)**; 15 stable-rank commercial queries `-37.3%` Aug→Nov.
-   - Weekly continuous core Google Ads eligible searches fell steadily through Nov: `W38 19,256 → W48 12,009` (`-37.6%`). Monthly total looked flat (`-1.0%` Aug→Nov) only because `work permit | ru` surged **`+123.7%`**, masking `-79.1%` in `Georgia RU`.
-4. **Direct & Other Referrals — `-9.6/wk` (`~22%` of real gross drop — downstream effect):**
-   - GA4 Direct sessions stayed flat (`-0.3%` Sep→Nov); volume tracks overall discovery visibility.
-5. **Google Ads — `-4.4/wk` (`~10%` of real gross drop; healthiest channel, still `+12–19%` vs. Aug) [AUDITED `2026-12-01`]:**
-   - Clean EN Paid CVR `11.6%` and WA+TG rate `3.10%` after stripping **`777` spoofed Thailand/Georgia `google / cpc` sessions** (`€0` spend in Ads) hitting `/services/crypto-license-georgia` in Nov.
-   - **`/services/bank-account-georgia/` (`-18.2` raw conv Oct → Nov) solved:** Not a landing-page bug (`Europe+Asia+Middle East` held `13.2%` CVR on the exact same URL). `Georgia EN | Bank Account` reverted from an Oct CVR spike (`12.9%` → `8.8%`, back to Sep's `8.5%`), with **70% of the loss (`-12.7` conv)** on one broad navigational term: **`"bank of georgia"`** (`19.7 → 7.0` conv). Add negatives for off-target bank queries (`chase bank`, `luma capital one`, `basis bank`, `liberty bank registration`).
-   - **Budget reallocation opportunity (account-budget neutral):** **`work permit | en`** is hard budget-capped (**`33.9%` Budget Lost IS** on `€10/d`, `8.8%` CVR, `€22.7` CPA → raise to `€16–18/d` for `+1.5–2.3` conv/wk) and **`Georgia EN | new`** is budget-capped (**`18.8%` Budget Lost IS** on `€30/d`, `€18.7` CPA, `+77%` demand vs. Aug → raise to `€38/d`), funded from idle caps (`Georgia RU` spends `€6.2/d` of `€30/d`, `wedding | en` `€6.0/d` of `€20/d`, `CIS` `€3.2/d` of `€15/d`). Do **not** raise **`work permit | ru`** budget (`0.0%` Budget Lost IS, `41.9%` Rank Lost IS, `3.9%` CVR, `€26.0` CPA) until CVR/search terms/RU landing page are fixed.
-
-### D. Ruled Out / Separate Outliers
-- **Website forms & tracked CTAs:** working normally (`72.6%` RUM completion, `0` send errors; `Tracked WA ÷ GA4 WA` flat at `50.3%`–`52.0%`). Raw GA4 `FRL_submit_popup` `-43.4%` was repeat events in Sep–Oct (`1.73–1.79` events/user); unique popup users were `+3.1%/wk` vs. Aug. Minor friction only: `/ru/` Name-field validation (`7/11 = 64%`) and `#24 WS Form config 401` (`23` hits).
-- **Separate missed opportunity (not a drop driver):** `46.3%` of Russia visits fail to finish loading (Cloudflare throttling → Beget move in progress, `~2 leads/wk` at risk) and `11.0%` of Paid visits miss edge cache (`~3 leads/wk` at risk).
+| Period | Days | Customer Webforms (`excl. @pbservices.ge`) | Daily Rate | Excluded `@pbservices.ge` Staff Proxy Forms | Key Milestone / Context |
+|---|---:|---:|---:|---:|---|
+| **Aug 2026** | 31 | 445 | **14.35/d** | 3 | Normal summer baseline (`98.9–100.5/wk`) |
+| **Sep 2026** | 30 | 526 | **17.53/d** | 44 | Paid Ads + SEO peak (`121.8–122.7/wk`) |
+| **Oct 1–19** | 19 | 322 | **16.95/d** | 62 | Respond.io TG offline `Oct 1–14` (`46` TG logged via `@pbservices.ge` form) |
+| **Oct 20–21** | 2 | 40 | **20.00/d** | 2 | Last Monday UI phone-flag clicks (`Oct 20 06:11 UTC`); last office batch pastes |
+| **Oct 22–28** | 7 | 64 | **9.14/d** | 1 | **`-51.5%` cliff** driven `66.2%` by **Oct 24–27 Google Ads spend blackout** |
+| **Oct 29–31** | 3 | 48 | **16.00/d** | 0 | **`+75.1%` immediate rebound** (`22, 14, 12`) the day Google Ads resumed |
+| **Nov 2026** | 30 | 369 | **12.30/d** | 21 | **Nov 10–24 Google Core Update** (`-58.0%` GSC clicks) + Yandex `-44.5%` clicks |
+| **Dec 1–12** | 12 | 120 *(121 prior snap)* | **10.00/d** *(10.08/d)* | 12 | **Extra `-18.7%` drop** from **Dec 1–14 Google Ads `-32.6%` spend / `-30.7%` click drop** |
+| **Aug 1 – Oct 21** | **82** | **1,333** | **16.26/d** | **111** | Full 82-day pre-drop customer baseline |
+| **Oct 22 – Dec 12** | **52** | **601** *(602 snap)* | **11.56/d** *(11.58/d)* | **34** | **`-4.70/d` (`-28.9%` live / `-28.8%` snapshot)** |
 
 ---
 
-## 2. Key Files & Cached Snapshots
-- **Frozen Baseline:** `/home/francesco/code/knowledge/projects/pbservices/lead-investigation/BASELINE.2026-11-30.md`
-- **Latest 1-Page Brief (MD + PDF):**
-  - `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/MD/lead_brief_20261130.md`
-  - `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/PDF/lead_brief_20261130.pdf`
-- **Cached Raw API Snapshots (through `2026-11-29`):** `/home/francesco/Documents/Reports/pbservices.ge/lead-investigation/runs/20261130T033508Z/raw/`
-- **Credentials:** `MONDAY_TOKEN` + `RESPOND_IO_TOKEN` in `~/.config/automations/credentials.env`; GA4/GSC/Ads/Kinsta via `~/code/automations/.agents/skills/data-engine/scripts/mcp_client.py` (`~/code/automations/.venv/bin/python`).
+## 2. Three-Phase Root Cause of the Webform Drop & Social CTA Reconciliation
+
+### A. Phase 1 — Immediate `-51.5%` Cliff (`Oct 15–21` `18.86/d` → `Oct 22–28` `9.14/d`, `132 → 64`, `-68` Leads)
+1. **`66.2%` (`-45` leads; Google Ads Webforms `64 → 19`, `-70.3%`) = Unspotted ~72h Google Ads Spend Blackout (`Oct 24–27`):**
+   - `Oct 15–21` averaged `€140.74/d` (`96.1` clicks/d). Delivery fell `-49.8%` mid-day **Oct 24** (`€70.59`, `32` clicks, `1` lead), went **`-99.9%` dark on Oct 25 (`€0.04`, `1` click, `0` leads) and Oct 26 (`€0.02`, `1` click, `0` leads)**, and resumed mid-day **Oct 27** (`€69.04`, `35` clicks, `2` leads).
+   - **Decisive proof the form did not break on Oct 22:** The day full Google Ads delivery resumed (`Oct 29–31`, `€138.66/d`, `89.7` clicks/d), customer webforms rebounded **`+75.1%` to `16.00/d` (`48` in 3 days)** with zero changes to WS Form.
+2. **`14.7%` (`-10` leads, `10 → 0`, `-100.0%`) = Cessation of Non-`@pbservices.ge` Office Rapid-Paste Batches:**
+   - Real client inquiries (`Dear Sir/Madam...`, `Subject: Inquiry:...`) pasted by Tbilisi staff into the live homepage popup `≤ 5` minutes apart during office hours (`Channel = Direct`, landing `/`), ending Oct 20–21.
+3. **`19.1%` (`-13` net leads) = Normal Weekly Channel Variance:** Yandex Organic (`-7`), Yandex Ads (`-4`), Other (`-4`), AI (`-3`), Google Organic (`-1`), partially offset by `+6` non-batch Direct (`7 → 13`, `+85.7%`).
+
+### B. Phase 2 — Sustained `-28.9%` Decline (`Aug 1–Oct 21` `82d` vs `Oct 22–Dec 12` `52d`, `-4.70/d`)
+Across the full 82d vs 52d window (`excl. @pbservices.ge`), **`95.3%` (`-4.48/d`) of the drop is external search/ad traffic loss and `4.7%` (`-0.22/d`) is office homepage batch pastes** *(superseding the earlier 10-day `Oct 12–21` `33%` staff estimate, which included `@pbservices.ge` rows in a 10-day denominator)*:
+
+| Customer Webform Channel (`excl. @pbservices.ge`) | Aug 1–Oct 21 (`82d`) | Oct 22–Dec 12 (`52d`) | Daily Delta | % Change | Share of Drop | Verified Upstream Mechanism |
+|---|---:|---:|---:|---:|---:|---|
+| **Google Organic** | 3.91/d (321) | 2.48/d (129) | **-1.43/d** | **-36.6%** | **30.5%** | Wave 1 post-Sep Spam Update (`Sep 24–Oct 8`) + softer demand; Wave 2 **Nov 10–24 Core Update** (`W45 1,337 → W48 561` GSC clicks, **`-58.0%`**, AvgPos `8.51 → 13.81`, YMYL hit `~2×` harder; Dec Core Update began `Nov 24`). Still `5.00/d` in `Oct 29–31` before Nov 10; `2.47/d` Nov; `2.00/d` Dec 1–12. Google Organic visitor form CVR *rose* (`1.37% → 1.51%`). |
+| **Yandex Ads** | 2.48/d (203) | 1.56/d (81) | **-0.92/d** | **-37.1%** | **19.5%** | Agency workbook (`Aug 1–Nov 19`): clicks fell **`-44.5%`** (`149.6 → 83.0/d`; **`-50.4%`** vs Sep `167.0/d`) as CPC jumped **`+84.2%`** (`$0.19 → $0.35`) and campaign `118620449` lost `-87.8%` sessions (`643 → 78/wk`: `AZ -97.6%`, `IR -99.0%`, `KZ -89.2%`, `FR -95.5%`). **Yandex click→webform CVR jumped `+58.8%` (`1.31% → 2.08%`; `Oct 22–28` rose `2.12% → 2.50%`)** — campaign `118620449` did *not* pause and Metrika did *not* drop to 0 in Nov (earlier CSV bug V3–V5 fixed). |
+| **Google Ads** | 6.04/d (495) | 5.19/d (270) | **-0.84/d** | **-14.0%** | **18.0%** | API clicks (`Aug 1–Oct 21` vs `Oct 22–Dec 11`) fell **`-20.2%`** (`95.7 → 76.4/d`), while **click→Monday-webform CVR rose `+8.6%` (`6.31% → 6.85%`, `267 / 3,896`)**. Aimers confirms Nov CVR **`8.26%`** matched Oct **`8.36%`** (`+21.8%` vs Aug `6.78%` / Sep `6.81%`; `Nov 1–14` = **`8.98%`**), with **`55.3%` (`114/206`) outside Georgia** (`ZA 43`, `AE 9`, `GB 5`). `/services/bank-account-georgia/` Oct→Nov dip was `66–70%` broad `"bank of georgia"` reverting. |
+| **AI, Referrals & Yandex Org.** | 1.85/d (152) | 0.90/d (47) | **-0.95/d** | **-51.3%** | **20.2%** | AI Assistant (`0.76 → 0.33/d`, `-56.8%`, `9.1%`), Other Referrals (`0.68 → 0.42/d`, `-39.1%`, `5.8%`), Yandex Organic (`0.41 → 0.15/d`, `-61.8%`, `5.3%`, compounded by Russia Cloudflare throttling). |
+| **Direct (Real Visitors)** | 1.76/d (144) | 1.42/d (74) | **-0.33/d** | **-19.0%** | **7.0%** | Downstream echo of lower paid + organic discovery. |
+| **Office Rapid-Paste Batches** | 0.22/d (18) | 0.00/d (0) | **-0.22/d** | **-100.0%** | **4.7%** | Direct homepage batches (`≤ 5` min apart) ended Oct 20–21 (`17.0%` share in narrow `Oct 12–21`, `14.7%` in `Oct 15–21`, `4.7%` over 82d). |
+| **Total Customer Webforms** | **16.26/d (1,333)** | **11.56/d (601)** | **-4.70/d** | **-28.9%** | **100.0%** | **`95.3%` external traffic decline + `4.7%` end of office batch pastes.** |
+
+- **External Search Demand Context (`Jul → Nov`):** Unbiased GSC stable-rank sign test (`pos ≤ 10`, `n = 66`): **`48` down vs `18` up (`p < 0.0003`)**; `-15.6%` across `139` stable-rank queries and **`-37.3%`** across `15` core commercial queries. Continuous core Google Ads eligible searches (`impressions ÷ IS`) fell **`-37.6%` (`W38 19,256 → W48 12,009`)**, and all 7 Google Trends relocation/business terms declined (`внж грузии -44%`, `ип в грузии -42%`, `company registration georgia -70%`).
+- **SEO Remediation Completed Live:** All `326` YMYL factual fixes + the entire 3-week EN SEO/GEO sprint (`W1–W4`, `13/13` core tasks) were deployed live by `2026-12-11` while Google's December 2026 Core Update (started `2026-11-24`) rolls out.
+
+### C. Phase 3 — Early-December Extra `-18.7%` Drop (`Nov 12.30/d` → `Dec 1–12 10.00/d`)
+- Aimers Google Ads (`Dec 1–14` vs `Nov 1–14`) proves **Google Ads Legal spend dropped `-32.6%` (`$1,845.89 → $1,243.94`) and clicks fell `-30.7%` (`1,064 → 737`; conversions `104 → 52`; Legal + Weddings `111 → 55` on `$1,945.98 → $1,334.62`)**:
+  - **`Europe+Asia+Middle East`:** spend **`-47.7%`** (`$924.80 → $484.08`), impressions **`-47.3%`**, clicks **`-40.8%`**, conversions `49 → 13` (after delivering `91` Nov conversions at `$17.76` CPA).
+  - **`Georgia EN`:** spend **`-31.7%`** (`$428.08 → $292.39`), clicks **`-44.6%`**, conversions `30 → 17`.
+  - Aimers report commentary explicitly flags **disapproved ads currently under appeal/support review**.
+
+### D. Why WhatsApp & Telegram Looked Flat in Monday When Website Social Clicks Fell `-28%` to `-40%`
+- **Website CTA Clicks Fell in Lockstep with Webforms (`Aug 1–Oct 21` vs `Oct 22–Dec 12` GA4):**
+  - `FRL_click_whatsapp` unique users: `7.27 → 5.23/d` (**`-28.0%`**; `596 → 272`; raw clicks `-28.3%`, `741 → 334`).
+  - `FRL_click_telegram` unique users: `5.72 → 3.44/d` (**`-39.8%`**; `469 → 179`; raw clicks `-44.1%`, `576 → 203`) — steeper because `~78%` of TG leads are RU.
+- **Telegram's `+35.6%` in Monday (`2.52 → 3.42/d`, `207 → 178`) Is 100% CRM Artifact:**
+  - Respond.io (`449441`) proves Telegram was **`-100.0%` disconnected (`0` contacts) for 14 days (`Oct 1–14`)** and fell **`-34.3%` on active days** (`360 / 68d = 5.29/d` [`4.39/d` raw] → `181 / 52d = 3.48/d`, `-20.7%` raw).
+  - Pre-Oct-22 Monday missed `79` Telegram leads manually logged by staff via `*@pbservices.ge` Webforms (`3` Aug, `30` Sep, `46` Oct 1–21 vs `0` post-Oct-21) plus `136` unsynced Aug Respond.io TG contacts (**`57.5%` pre-Oct-22 Monday capture**), whereas Dec 1 backfilled `43` post-Oct-22 TG leads (**`98.3%` capture**).
+- **WhatsApp (`-9.9%` Monday `6.83 → 6.15/d`; `-13.0%` Respond.io `7.65 → 6.65/d`, `-20.8%` vs Sep `8.40/d`):**
+  - Cushioned relative to website button clicks (`-28.0%`) by: (1) **Paid Ads converting `6-to-1` via Webforms over WhatsApp** (`85.7%` Webforms vs `14.3%` WA), (2) **direct off-site WhatsApp messages** bypassing the website (GBP, saved numbers, referrals, and Oct 22 `fralenuvole v5.8.6` confirmation-email WA CTAs), and (3) **`3.1 pp` backfill asymmetry** (`92.5%` post-Oct-22 Monday capture after `113` backfilled WA rows vs `89.3%` pre-Oct-22).
 
 ---
 
-## 3. Immediate Next Steps for the Investigation Session
-1. ~~**Verify Monday backfill & Integrately fix:**~~ **DONE (`2026-12-01`)** — Integrately fix verified (`13681906538`/`13681881389`), **`160` clean items** (`2` test + `158` batch; `116` WA + `44` TG; `13` dupes/spam excluded) backfilled with `Channel of Aquisition = Backlog`, and clobbered row `13124273767` (`Max iSF (copy)`) restored.
-2. **Yandex Direct UI check (`#2` real driver — data audit DONE `2026-12-01`):** confirm with PPC manager whether Azerbaijan/Iran/Kazakhstan/France were intentionally excluded from `118620449` around Oct 1, and re-export Nov 1–30 with Metrika goal selected to verify Nov 14–29 conversion logging.
-3. **SEO / Dec 2026 Core Update tracking (`#1` real driver):** latest GSC day verified as `2026-11-29` (W48 end; Nov 29 avg pos `19.0`); monitor `W49+` GSC recovery (~Dec 4–5 earliest clean read) after the `326` YMYL fixes and track Google's pre-announced December Core Update.
-4. **Google Ads execution (audit DONE `2026-12-01`):** apply budget-neutral cap increases (`work permit | en` `€10 → €16–18/d`, `Georgia EN` `€30 → €38/d` from idle `Georgia RU` / `wedding | en` / `CIS` caps), add bank-account negatives, and audit `work permit | ru` search terms & RU landing page (`3.9%` CVR).
-5. **Regenerate updated client report** once early-December data (`W49`, ~Dec 4–5) lands (Monday backfill is complete; skill rebuild spec approved at `SPECS.md`).
-6. **Post-backfill draft (`2026-12-02`):** `runs/20261202T054030Z` (window `Jul 1 – Nov 29`; Monday re-pulled `2026-12-02` with `pull_monday`'s query via the monday.com connector sandbox; other sources from `20261201T083207Z`). Nov: all leads `162.4/wk` (`-20.5%` vs. Sep, `-13.0%` vs. Aug, `-10.1%` vs. Mar–Aug mean `180.6`), webforms `88.6/wk` (`-1.2%` vs. Mar–Aug `89.6`), non-webform `73.9/wk` (`-18.9%`). Respond.io ↔ Monday `1–29 Nov` on real keys (PIN, phone incl. digits in item name, Telegram `@username` from Respond.io field `telegram`, receipt, exact name ±1 day): `307/313` matched, `6` unmatched (all no PIN). Monday has `160` `Backlog` items; the receipt lists `156`. Monday stores PINs without the `PIN-` prefix and cannot hold the Respond.io contact id (owner, `2026-12-02`). Draft MD only, no PDF (Spec D not run).
-7. **Batch 1 landed (`2026-12-02`, uncommitted):** keyed reconciliation, Search Console lag/truncation, Yandex loader, incidents + backfill lens. Draft run `runs/20261202T061758Z`: Nov `162.2/wk` (`-20.6%` vs. Sep; staff row excluded), CRM gap `6` contacts (upper bound `+0.9%`), Search Console `TRUNCATED` (run with `--allow-partial`). Before the next live run on the host, pull the new files listed in `scripts/tests/fixtures/run_20261130/MANIFEST.json`.
-8. **Batch 1 committed and live-verified (`2026-12-02`):** commits `848e7ed` + `3959a06` (not pushed). Live run `runs/20261202T075900Z` (all sources live, direct connectors): Nov `162.2/wk` (`-20.6%` vs. Sep) unchanged; CRM gap now `4` contacts (`310/314` matched, all `4` no PIN, upper bound `+0.6%`). Verified live: Ads budgets (`work permit | en` €10/d, `Georgia EN` €30/d), PIN cache (`266` reused + `218` checked), GA4 campaign × country (not truncated), GSC at `rowLimit 25,000` complete (`7,850–11,562` query rows/month, no date split needed, so the split path is still unit-tested only). Fixed: Ads change history window (30 days from today). Search terms: the spec's `500`/month cap was cutting the zero-conversion tail (7–17% of clicks), so it now pulls every term (`limit 10,000`; 548–611/month) and records coverage per month; only ~50% of campaign clicks/conversions are visible (Google hides low-volume terms). Clean run `runs/20261202T082706Z`: **all 9 sources `OK`, gate passes without `--allow-partial`**, numbers unchanged (`162.2/wk`, `-20.6%`, CRM gap `4`, `+0.6%`). The two 30 Nov Telegram contacts with PINs (`R95MTRZC`, `OYYSC81W`) are now in Monday. Connector fix: `.mcp.json` had been hand-edited to route `kinsta`/`search-console` through `~/.dsh/connectors`, which broke after the repo move; regenerated from the template (`node tools/render-mcp-config.mjs`), `FACTS.md` updated.
-9. **Batch 2 (probes) committed (`2026-12-02`):** `83c5aa3` (2a: contribution tree, daily pattern, CRM sync, demand, SEO inflection), `c42bf4b` (2b: paid search, search terms, six opportunity screens), `a9841d4` (2c: explained share + `must_explain`), not pushed; `check.sh --changed` ALL GREEN at each commit (36 probe tests, incl. frozen-run replay). Live-raw replay `runs/20261202T085752Z` (raw of `20261202T082706Z`, all 9 sources `OK`, gate passes without `--allow-partial`): headline unchanged (`162.2/wk`, `-20.6%`); **explained share `80.5%`** of the `-42.0/wk` gross drop (Organic, Yandex Ads, Google Ads explained; `Other / Manual -5.9` and `Yandex Organic -2.3` not) → queue `OPP-01..03` + `RESIDUAL-01`. Probe results: Yandex `118620449` geo cliff (AZ/IR/KZ/FR, `needs_ui_check`) with "campaign inactive" and "conversion tracking broken" disproved; `"bank of georgia"` = `66%` of the `/services/bank-account-georgia/` loss Oct → Nov (`FACT`, coverage `60.7% / 53.0%`); capped `work permit | en` + `Georgia EN`, idle `Georgia RU` / `wedding | en` / `CIS`; `work permit | ru` rank/CVR-constrained; striking distance suppressed (two Ranking incidents). **New:** organic leads `44.6/wk` (Sep) → `28.4` (1 Oct – 9 Nov) → `27.3` (from 10 Nov): the November core update owns only `-1.1/wk` so far; most of the organic lead loss is Wave 1. Open interpretation calls for the owner: see `SPECS.md` §9 (2 Dec, Batch 2).
+## 3. Technical, UX, CRM & RUM Forensic Proofs
 
-10. **Batch 3 (trend mode + organic funnel) committed & live-verified (`2026-12-02`):** commits `e8dd3a6` (pinned reference defaults), `8c3cde2` (3a: reference baseline, relabel detector AU10/AU11, trend window, SIGNAL + EWMA, run-over-run), `8ca4e09` (3b: 7 new GSC/GA4 pulls, `query_taxonomy.json` / `page_groups.json` / `topic_map.json`, `AI Assistant` channel, phone-prefix country A5), `07c6ace` (3c: exact LMDI bridge, Layers 1/2/3/5), `1fb1800` (3d: four GSC query views, quick-win subtypes + suppression, calibration, Layer 4 AI search), `30994c9` (live-verification fixes), not pushed; `check.sh --changed` ALL GREEN across all 8 test suites. Verified live (`runs/20261202T110035Z` → `runs/20261202T110259Z`, all 9 sources `OK`, C1–C10 passed without `--allow-partial`): headline vs Mar–Aug reference `180.7 → 162.2/wk` (`-10.2%`, opens investigation, inside ±10.7% weekly noise band); attribution base Aug → Nov (`all_normal_to_curr`, `-13.1%`); Layer 1 demand `down` (`FACT`, median `-19.8%` `ESTIMATE`); Layer 5 `ALL:all|Webform` LMDI (`28.23 → 15.21`, `-13.02/wk`, `100.1%` sum) attributes `+52.5%` to Visibility (`-6.83`) and `+35.7%` to Demand (`-4.64`), Landing `-6.4%` and Action `-6.6%` clean; AI Assistant `7.0 → 7.0/wk` (does not compensate, ratio `0.0`, page overlap `35.3%`); query views exclude brand/3rd-party nav and suppress subtypes 2–3 during the Dec core update. Batch 4 (Stage 2 + C11 gate + publishing integrity) next.
+### A. GA4 `form_start` Flatline (`-2.9%`) & Country-Split Completion Proof
+- **Mechanism:** `wp-content/plugins/fralenuvole/assets/js/public-channel-tracking.js` (`populateFormFields()`, lines 197–210) writes attribution cookies into hidden WS Form inputs on every page load and dispatches synthetic `new Event('input', { bubbles: true })`. GA4 Enhanced Measurement ignores `event.isTrusted` (unlike `rum.php:155`), firing `form_start` on passive page renders (`166.6 → 161.7/d`, `-2.9%` vs sessions `-16.7%`).
+  - **In-GA4 proofs:** `777` spoofed `€0`-spend Thailand/Georgia `google/cpc` bot sessions on `/services/crypto-license-georgia/` drove `form_start` up `+3,285%` (`13 → 440`) with `0` submits; `/ru/blog/proizvodstvennyj-kalendar-gruzii/` rose `+179.3%` (`439 → 1,226`) with `0` submits; AI/Referral channels log `100%–124%` `form_start / session`.
+- **Georgia vs International GA4 User Completion (`FRL_submit_conversions ÷ form_start` unique users):**
+  - **International (`non-Georgia`):** **`18.78%` (`638 / 3,397`, `Aug 1–Oct 21`) → `18.90%` (`385 / 2,037`, `Oct 22–Dec 12`, `+0.6%`)**; in `Oct 15–21` vs `Oct 22–28`, **`20.68% → 20.77%` (`+0.4%`)**.
+  - **Georgia:** Accounted for **`93.8%` (`61 / 65`) of the `Oct 22–28` GA4 drop** (`83 → 22`, `-73.5%`), driven by Tbilisi staff stopping manual popup entries (`FRL_submit_popup` events/user fell `-33.0%`, `1.79` Oct → `1.20` Nov) + the Oct 24–27 Google Ads blackout.
+- **Monday International (`non-+995`) Phone Share:** Held steady across `1,934` customer webforms (`59.1%` pre-Oct-22 → `56.1%` post-Oct-21) and *rose* `43.9% → 60.9%` during `Oct 22–28` (`+995` fell `-66.0%`, blank-phone fell `-66.7%`, international fell `-32.8%`).
 
-11. **Batch 4 (Stage 2 + C11 gate + publishing integrity) committed (`2026-12-02`):** `e4be708` (4a: `findings.py` `findings.json` + tamper-evident receipts, `--findings` flag, AU12 draft isolation inside `runs/<ts>/`, AU13 JSON-only dual-hash adversarial stamp, AU14 "Mis-tagged" wording + run-id/hash footers), `d9aa72c` (4b: findings-driven rendering with tier qualifiers, `render_map.json` exact 1-based physical line spans, Brief layout by data §5.5, Full Report new sections), `3a2051d` (4c: C11a–l fail-closed gate — warns on `--draft`, blocks non-zero on publish — with 13 fail-closed negative tests in `test_c11_gate.py`), not pushed; `check.sh --scope lead-investigation` ALL GREEN across all 10 test suites. Live-raw draft replay `runs/20261202T115918Z` (from `20261202T110035Z/raw`, all 9 sources `OK`) verified `MD/` untouched, `findings.json` + `render_map.json` written, and zero C11a/d/e/f/g/h/i/j/k/l warnings (only the 4 expected C11b `must_explain` items awaiting Stage 2). **Batch 5 (`SKILL.md` + Stress Tests A & B + Brief 1/1 A4)** is the final batch.
+### B. Monday `countryShortName` Phone Flags (`50.4% → 0.2%`) — Exact `activity_logs` Proof
+- **Pre/Post Distribution (`date4`, non-empty phones):** Pre-Oct-22 had **`50.4%` (`904 / 1,795`) with flags and `49.6%` (`891 / 1,795`) without flags** (`Aug 41.7%`, `Sep 60.9%`, `Oct 1–19 45.2%`, `Oct 20–21 0.0%`); Post-Oct-21 had **`0.22%` (`2 / 897`) with flags** (`99.78%` without).
+- **Cross-Channel & Staff Symmetry:**
+  - **Respond.io WhatsApp** (never touches website/WS Form): **`50.2%` (`275 / 548`) → `0.0%` (`0 / 327`)** — identical day and ratio as **Webforms** (`50.4%` [`565 / 1,120`] → `0.7%` [`4 / 577`] UTC / `0.17%` `date4`).
+  - **Staff `info###@pbservices.ge` leads:** `75.0% → 0.0%` because staff submit them via **the website popup form → Integrately**, whereas typing directly into Monday's UI table (`bernardo gonzalez`, item `13415683106`, Oct 29) sets the flag (`ES`, `1/1 = 100%`).
+- **`activity_logs` Mechanism:** Integrately (`rati@pbservices.ge`) **always** created items via API with `countryShortName: ""`. Flags appeared only when Monday users (`Zheno Chugianova`, `uid: 28860677`: `58` clicks `Oct 15–19`, final `3` clicks `2026-10-20 06:10:55–06:11:16 UTC`, **`0` thereafter**; plus earlier batch clicks by `Rati`, `uid: 23325124`, through `Oct 9 13:57 UTC`) clicked Phone cells inside Monday's web UI during triage before setting `status_14` (Consultant), which triggers `Monday Automation (-4)` to duplicate `<Name> (copy)` onto `2026 PB Clients` and move the original item to consultant boards. Verified side-by-side on Oct 12 (`Alex` `+34677252190` clicked by Zheno → `ES` flag vs `Ryan Merrifield` `+34675534073` assigned 55 min later by Omar Ali without clicking Phone → no flag).
 
-12. **Batch 5 (workflow + acceptance) committed (`2026-12-02`):** commit `d0c30d9` (`SKILL.md` updated to v3 3-stage architecture + trend mode + Stage 2 ladder/stop rule/receipts + dual-hash Spec D; `expected_findings_20261130.json` + `test_stress_acceptance.py`). All acceptance gates pass (`bash check.sh --scope lead-investigation` ALL GREEN across all 11 test suites): **Test A** reproduces the Nov investigation + all 3 planned deviations, **Test B** (`--end 2026-09-30`) verifies growth mode (`+13.0%` vs reference, `investigation_open: false`, Brief led by `## Gains and Opportunities`, zero false CRM/SEO/paid drops), and frozen-run **Executive Brief exports cleanly at `1 / 1` A4** under strict Typst readability (Full Report also passes strict Typst at 7 pages). **All 5 rebuild batches (SPECS §8) are complete.** Ready for W49 live smoke run (~Dec 4–5, flagged as inside the December 2026 core update).
+### C. 33-Day Trusted Browser RUM Funnel (`Nov 12 – Dec 14, 2026`, `23,973` Views) & Infra Leaks
+- **Trusted Form Funnel (`event.isTrusted === true` in `rum.php:155`):**
+  - `1,536` `form_start` (`77.0%` / `1,182` passive browser autofills with `0` typing; `289` typed).
+  - `344` `submit_attempt` → **`282` `submit_ok` (`82.0%` overall: `84.0%` International [`163/194`] vs `79.5%` Georgia [`116/146`]; `0` `submit_failed`; `1` `submit_unresolved`)**.
+  - Permanently lost `submit_blocked` views: `field_225` Name = **`28`** (`0.85/d`, `8.1%` of submitters); `field_226` Email = **`13`** (`0.39/d`, `3.8%`); **`field_227` Phone = `10` permanently lost out of `15` blocked (`0.30/d`, `2.9%` of submitters: `7` International = `0.21/d` [`~6.4/mo`] + `3` GE)** — a minor pre-existing leak (`0%` of the Oct 22 delta).
+- **Confirmed Page-Load Infra Leaks (Separate Ongoing Losses):**
+  1. **Russia CDN throttling:** **`46.3%`–`67.9%` of visitors physically in Russia fail to finish loading** (Cloudflare ISP throttling; ~`1–2` leads/wk at risk; non-Cloudflare/Beget routing pending). *Never conflate physical visitors in `country = RU` with Monday `Language = RU`.*
+  2. **Paid ad edge-cache bypass:** **`11.0%` of Paid visits (`17.0%` Paid Desktop) fail to finish loading** vs `3.8%` Organic (`gclid`/`yclid`/`gbraid` bypass Cloudflare cache; ~`3` leads/wk at risk).
+
+### D. Integrately, WS Form (`Form 12`) & Server Pipeline State (`2026-12-14`)
+- **Flow 1 (WS Form → `webhooks-wsform.php` async WP-Cron webhook → Integrately → Monday & Respond.io):**
+  - Leads **never** travel via email to Monday. Team notification emails rewrite WP `admin_email` (`francesco.csto@gmail.com`) to authenticated `info@pbservices.ge` / `elene@pbservices.ge` via **FluentSMTP** (`force_from_email = yes`, Google Workspace).
+  - `Monday_WF ÷ wp_wsf_form_stat` steady: `Oct 14–21: 85.2%` (`161/189`), `Nov: 83.2%` (`390/469`), `Dec 1–12: 84.6%` (`132/156`); ~15% spread = mobile repeat submit taps deduplicated in Monday. `wp_wsf_submit` auto-purges after **`7` days** (`action_database_expire_duration = 7`).
+  - **1 isolated silent webhook drop rescued:** `wp_wsf_submit` `#855` (`2026-12-08 14:55:01 UTC`, `Дмитрий`, `spaceace480@gmail.com`, TG `@spaceace480`, PIN `VPPT5ENCMXJ5`, `/ru/uslugi/individualnyj-predprinematel/`) archived at `audit_20261214/lost_lead_855_20261208.json`.
+- **Flows 2 & 3 (Respond.io → Integrately → Monday, Post-Dec-1 Fix):** `Dec 1–13` keyed match is **`100.0%` (`45/45`) Telegram** and **`98.7%` (`78/79`) WhatsApp** (1 unmatched row had `phone=None, email=None`).
+- **Form 12 (`field_227` & Submit UX) Live State (`2026-12-14 02:09 UTC`):**
+  - Dec 13 removal of `Validate Number` + `Return Format = E164` stripped selected country flags (`#903` bare CN `13812345678` misguessed as US `+1` & rejected/dropped by Respond.io; `#905` Gulf `0501234567` coerced to `+995`; `#906` real customer `Onnik` submitted `'+995 5'`).
+  - **Restored live `2026-12-14 02:09 UTC`:** `Validate Number = on` + `Return Format = E164` (`Initial Country = GE`; `fralenuvole` `phone-validation.php` blanks only invalid prefixes so Respond.io never drops a contact) + **`Hide Form When Shown` (`action_message_form_hide = on`)** on Weekday & Weekend `Show Message` actions.
+  - **Ready in `fralenuvole` (`5fb3227`):** `modules/wsform/wsform.php` translates the 4 `intl_tel_input_label_*` phone error hints for RU/AR/ZH (awaiting live deploy + Kinsta site/edge cache purge + Polylang strings).
+- **Other Verified Non-Issues:** Oct 22 `08:51` asset timestamp was only `fralenuvole v5.8.6` email-template directives (`@@include@@`/`@@cta@@`); `ws-form-pro` was `1.12.16` (Oct 19) → `1.12.26` (Dec 9); IP `193.122.108.213` (`23.1%` of raw HTTP sample) is PB Services' own `SevallaCacheWarmer/1.0` (active since Oct 17); `flags@2x.png` 404 is cosmetic retina sprite fallback (`flags.png` returns `200`).
 
 ---
 
-## 4. Non-Negotiable Working Rules for the Next Session
-- **Plain English answer first, details after.** No diplomacy, no padding, no excuses.
-- **Single denominator always:** never mix Webforms-only shares with an All-Leads headline; every reconciliation table must sum to `100.0%`.
-- **Never bundle `WA + TG` or `google/cpc + yandex/cpc`**, never average a falling month into a baseline, always normalise monthly counts to `/wk`, and always check `eventCount ÷ totalUsers` + `Respond.io ↔ Monday` sync before diagnosing lead drops.
+## 4. Mandatory Analytical Guardrails (14 Failure Modes Banned for Future Runs)
+
+1. **No baseline dilution:** Never average a falling month into the baseline; show `Normal → Current`, `Peak → Current`, and recent `14d`.
+2. **Calendar-length normalisation:** Always normalise uneven periods (`31d`, `30d`, `82d`, `52d`) to `/d` or `/wk`.
+3. **CRM reclassification & backfill symmetry:** Cross-check Monday social channels against **Respond.io API** AND **GA4 button-click unique users** (`FRL_click_whatsapp`, `FRL_click_telegram`), accounting for Oct 1–14 TG outage, Oct 23 attribution change, and Dec 1 post-Oct-22-only backfill.
+4. **GA4 `totalUsers` vs `eventCount`:** Always evaluate `FRL_submit_*` and `FRL_click_*` on `totalUsers` alongside `eventCount ÷ totalUsers` (`FRL_submit_popup` hit `1.79` events/user in Oct from Tbilisi office entries).
+5. **Never bundle Paid Search or Languages:** Always separate `google/cpc` vs `yandex/cpc` and `EN` vs `RU` (and keep `country = RU` physical visitors distinct from `Language = RU` leads).
+6. **Strip spoofed `€0`-spend `cpc` traffic:** Reconcile GA4 `google/cpc` against Google Ads API clicks (`777` Nov Thailand/Georgia junk sessions on `/services/crypto-license-georgia/`).
+7. **Monday `_lang` fallback:** Never derive language from `Page URL` alone; fall back to Monday's `Language` column when URL is blank.
+8. **Google Trends niche clipping:** Always triangulate Trends against **Google Ads Eligible Searches (`impressions ÷ IS`)** and **GSC stable-rank query partitions**.
+9. **Trusted RUM over raw GA4 `form_start`:** Never use GA4 `form_start` as human form intent (`public-channel-tracking.js` fires synthetic `input` events on hidden inputs at page load); use trusted `fralenuvole` RUM (`rum.php:155`, `event.isTrusted`) or country-split GA4 `FRL_submit_conversions ÷ sessions`.
+10. **Monday `(copy)` automation trap:** Never filter out `"(copy)" in item.name` on Board `18392721321` — `Monday Automation (-4)` duplicates ~98% of assigned leads as `<Name> (copy)` onto `2026 PB Clients` when moving originals to consultant boards.
+11. **Monday `countryShortName` trap:** Blank `countryShortName` on Monday Phone columns is normal API/Integrately behavior (`""`), not missing `E.164` prefixes from WS Form.
+12. **Staff entry window & reattribution trap:** Always strip `*@pbservices.ge` from customer Webforms, detect non-`@pbservices.ge` office Direct homepage rapid-paste batches (`≤ 5` min apart), and evaluate shares across full multi-month baselines rather than 7–10 day windows.
+13. **Agency workbook trailing-zero trap:** Check max active date in manual spreadsheets before computing daily averages (`yandex_agency_report_20261119.xlsx` has `0.00` template rows on `Nov 20–30`).
+14. **Verify WP-CLI over SSH, not Kinsta MCP:** Kinsta MCP `environments_wp-cli` returns `404`; always run read-only WP-CLI / MySQL checks over SSH (live port `51137`, staging `27571` per `~/code/knowledge/FACTS.md`).
+
+---
+
+## 5. Open Priorities for Next Lead Investigation Sessions
+
+1. **Paid Ads Recovery Follow-Ups (Highest Lead Impact):**
+   - **Google Ads (`-32.6%` Dec 1–14 Legal spend / `-30.7%` clicks):** Confirm Aimers resolved the disapproved ads, restored international delivery on `Europe+Asia+Middle East` (`-47.7%` spend) and `Georgia EN` (`-31.7%` spend), reallocated idle Wedding/RU caps to budget-capped `work permit | en` & `Georgia EN`, and added bank negatives (`chase bank`, `luma capital one`, `basis bank`, `liberty bank registration`).
+   - **Yandex Direct (`-44.5%` clicks / `-50.4%` vs Sep):** Obtain post-Nov-19 Yandex export and confirm PPC specialist checked campaign `118620449` UI for geo/targeting exclusions (`AZ`, `IR`, `KZ`, `FR`).
+2. **Engineering & Pipeline Updates:**
+   - **`fralenuvole` phone error translations (`5fb3227`):** Deploy `modules/wsform/wsform.php` to live `pbservices.ge`, purge Kinsta site + edge cache, and enter RU/AR/ZH strings in Polylang.
+   - **`lead-investigation` `metrics.py` (`RESIDUAL-01` refinement):** Verify/add detection for non-`@pbservices.ge` Direct homepage rapid-paste batches (`≤ 5` min apart) and clean handling of pre-Oct-22 `@pbservices.ge` proxy rows (`79` TG, `7` WA, `3` Phone) so historical channel residuals stay distortion-free.
+   - **Next full v3 `lead-investigation` run (`Jul 1 – Dec 31+`):** Measure post-sprint Google Organic recovery (`326` YMYL fixes + `W1–W4` EN SEO/GEO sprint completed Dec 11, during Dec 2026 Core Update) and December paid-ads rebound.
+3. **Ops & Infra Follow-Ups:**
+   - Confirm owner/team outreach decision on rescued Dec 8 Russian inquiry `#855` (`Дмитрий`, `spaceace480@gmail.com`, `audit_20261214/lost_lead_855_20261208.json`).
+   - Track Russia non-Cloudflare/Beget routing (`46.3%` unfinished RU loads) and paid ad query-string edge-cache hit rate (`11.0%` unfinished Paid loads).

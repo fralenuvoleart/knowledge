@@ -2,7 +2,7 @@
 
 **Date:** `2026-12-01` | **Status:** Approved spec, 2026-12-02 (`advise → confirm → approve → apply`). Amended 2026-12-02 with the 2 Dec audit (V14–V22, D5–D10, §2.8, §4.4, §5.6). Batches 1–5 implemented & accepted 2026-12-02 (§9).
 **Target:** `/home/francesco/code/automations/.agents/skills/lead-investigation/`
-**Lineage:** v2 (deterministic pipeline, gates `C1–C10`) is implemented in code — `scripts/audit_gate.py` is the source of truth for `C1–C10`; its mistake → gate rationale is kept in Appendix A. This spec merges and replaces the v3, skill-driven and leads-driven drafts (deleted 2026-12-02). Investigation ground truth: `HANDOFF.md`; frozen reference data: `BASELINE.2026-11-30.md`.
+**Lineage:** v2 (deterministic pipeline, gates `C1–C10`) is implemented in code — `scripts/audit_gate.py` is the source of truth for `C1–C10`; its mistake → gate rationale is kept in Appendix A. This spec merges and replaces the v3, skill-driven and leads-driven drafts (deleted 2026-12-02). Canonical investigation ground truth & historical baseline (superseding `BASELINE.2026-11-30.md`, merged 2026-12-14): `HANDOFF.md`.
 
 ---
 
