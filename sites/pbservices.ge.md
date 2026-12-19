@@ -10,6 +10,7 @@
 - **Primary market:** Georgia (financial, residency, and banking services for foreigners relocating to Georgia).
 - **RU & ZH traffic is legitimate:** Russian- and Chinese-speaking nationals are core target segments. Never treat RU/ZH traffic as suspicious unless the specific URL or payload is spam/injection.
 - **Geo-IP sanity check:** When a top visitor country does not match Georgia/target markets, cross-check the ASN/org before calling it human traffic (US/EU hosting ASNs indicate proxies, CDNs, or scrapers).
+- **Meta Ads launch (2026-12-14):** Facebook/Instagram conversion campaigns, driving higher mobile in-app browser traffic.
 
 ## Active Deploy & Baseline Notes
 - **Third-party scripts (verified 2026-11-27):** Microsoft Clarity is **removed**; Yandex Metrica runs the **lightweight version**. Do not attribute slowness or INP issues to Clarity — if Clarity still appears in RUM/JS errors, flag it as stale cached HTML or a leftover tag.

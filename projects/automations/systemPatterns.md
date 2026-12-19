@@ -68,8 +68,9 @@ Rules:
 ## 🪵 website-analysis — invariants
 
 - Run state lives only in the run dir (`--dir`); no script reads or writes a `.run_state.json` in the skill folder.
-
-- Fully separate from `data-engine` (formerly `seo/`; owner decision): it imports nothing from it and carries its own hardening (`kio.py` atomic writes, `kinsta_rpc.sh` failure classes); it uses only `report-export` from other skills.
+- **Layered one-way DAG (enforced):** `scripts/tests/test_imports.py` enforces full topological acyclicity (zero cycles of any length) and strict downward imports across `domain` (0) → `ingest` (1) → `analyze` (2) → `interpret` (3) → `render` (4) → `checks` (5) → top-level CLI scripts (6). `skillpaths.py` is the single path root (`SKILL_DIR`, `CONFIG_DIR`, `REPO_ROOT`) and `sys.path` bootstrap; `test_code_health.py` recurses all subpackages.
+- **Single source of truth & extensibility:** `report-engine/scripts/{antifatigue,kpi_strip,run_lifecycle}.py` own shared daily memory/angle rotation, North Star `StripViewModel`, and `.run_state.json`/stamp helpers; `domain/section_registry.py` + `render/section_wiring.py` provide declarative `SectionSpec` registration wired into `perf_exec.py` and `plugin.py`.
+- Fully separate from `data-engine` (formerly `seo/`; owner decision): it imports nothing from it and carries its own hardening (`kio.py` atomic writes, `kinsta_rpc.sh` failure classes); it uses only `report-engine` and `report-export` from other skills.
 - Kinsta credentials are read from `.mcp.json` (`mcpServers.kinsta.env`) unless set in the shell; never pass the key on the command line.
 - Mutable analyzer state (geo-IP switch, caches, cache file) lives in `log_enrich.py`; set it on that module, never on the `analyze_logs` re-export.
 

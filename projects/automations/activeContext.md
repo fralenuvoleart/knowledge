@@ -1,6 +1,6 @@
 # Active Context — automations
 
-**2026-12-03**
+**2026-12-19**
 
 ## Where it stands
 
@@ -13,6 +13,8 @@
 
 ## Open
 
+- **`website-analysis` & `report-engine` golden-standard refactor COMPLETE (2026-12-19, `specs/website-analysis-golden-refactor.md`):** Eliminated all circular imports (67/67 strict DAG enforced by `test_imports.py`), reorganized internal modules into 6 strict one-way subpackages (`domain → ingest → analyze → interpret → render → checks → CLI`), introduced typed stage contracts (`wa_contracts.py`) & single North Star `HeaderViewModel` (removing mirrored `_has_strip`), promoted `antifatigue.py`, `kpi_strip.py`, and `run_lifecycle.py` into `report-engine`, wired declarative `SectionSpec` registry (`domain/section_registry.py` + `render/section_wiring.py`) into `perf_exec.py`/`plugin.py`, consolidated `SKILL.md` (475 → 171 lines) and removed legacy stubs. Full `bash check.sh` `ALL GREEN` + fresh-context review blockers resolved.
+- **`lead-investigation` v3.1 methodology upgrade COMPLETE (2026-12-14):** Implemented M1–M5 and gates `C11m–p` across `pull_sources.py`, `metrics.py`, `aux_sources.py`, `probes/{ads,daily_pattern,crm_sync,form_ux,__init__}.py`, `audit_gate.py`, and `SKILL.md` (daily paid-ad blackout & 3d rebound probe incl. 0-row omitted days + Yandex, `staff_proxy`/`office_batch` separation out of visitor webforms, symmetric multi-period CRM asymmetry + inbox blackout detection, multi-day trusted RUM Domestic-vs-International funnel, 3-point Negative-Control Protocol, and Yandex trailing-zero clipping). Verified via fresh-context review, `test_v31_methodology.py` (10 tests), and full `bash check.sh` `ALL GREEN`.
 - **`lead-investigation` second full audit & remediation COMPLETE (2026-12-03):** Remediated all 80 verified defects (17 Critical, 28 High, 22 Medium, 13 Low) across 5 batches: shared `data-engine/scripts/paginators.py` (`isError` rejection), `pull_sources.py`/`incidents.py`/`aux_sources.py`/`_bootstrap.py`, `metrics.py`/`reconcile.py`/`reference.py`/`taxonomy.py` + 3 config regex files, all Stage 1 probes, `findings.py`/`audit_gate.py`/`plugin.py`/`run_audit.py`/`config/layout.json`/`SKILL.md`, `charts.py`/`render_report.py`, and closed test blind spots (`test_stress_acceptance.py` strict narrative `presentation_rules.check` on frozen Nov + Sep Brief/Full, `test_audit_fixes.py` 165 tests total); full `bash check.sh` `ALL GREEN` (uncommitted in working tree; next live smoke run on W49 ~Dec 4–5).
 - **`lead-investigation` v3 rebuild COMPLETE (2026-12-02):** All 5 batches committed & verified through `d0c30d9` (`bash check.sh --scope lead-investigation` ALL GREEN across 11 suites incl. Stress Tests A & B and frozen Brief `1 / 1` A4 strict Typst PDF). Record: `~/code/knowledge/projects/pbservices/lead-investigation/HANDOFF.md` and `SPECS.md` §9.
 - **`.mcp.json` is generated only** (`node tools/render-mcp-config.mjs`, `--check` for drift): a hand-edited copy routing through `~/.dsh/connectors` broke Search Console + Kinsta after the `data-engine` move; regenerated 2026-12-02.
