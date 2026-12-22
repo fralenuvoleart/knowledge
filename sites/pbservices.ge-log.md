@@ -4,6 +4,18 @@
 
 ---
 
+### 2026-12-14 — Meta Ads Launch (Facebook / Instagram Conversion Campaigns)
+- Launched Meta Ads conversion campaigns pointing primarily to `/services/bank-account-georgia/` and `/services/company-registration-georgia/`, increasing mobile in-app browser traffic.
+- Note for RUM history: Meta's headless ad-review crawler (`AS32934`) spiked raw US LCP on `11` and `14 Dec` before `AS32934` IPv4 ranges were added to `website-analysis/config/datacenter_cidrs.json` on `2026-12-22`.
+
+---
+
+### 2026-12-10 — International Edge Cache Warmer Phase 1 (`CheckHost`, 6 Paths)
+- Rolled out Phase 1 of regional edge warming via `check-host.net` (`CheckHost` UA, ~15–16 nodes) on 6 paths (`/`, `/about/`, `/contact/`, `/ru/`, `/ru/kontakty/`, `/ru/blog/proizvodstvennyj-kalendar-gruzii/`).
+- **Audit finding (2026-12-22):** Kinsta origin logs (`2026-12-20`) recorded 17–18 origin hits/day per node IP on `/` (<30 min apart), and non-Meta US TTFB on the 6 paths did not improve (`0.40 s` pre-launch → `0.77 s` in 10–14 Dec → `1.06 s` in 15–17 Dec). Expansion to Phase 2 (21–27 paths) paused pending developer check of `cf-cache-status` / `ki-cf-cache-status` headers.
+
+---
+
 ### 2026-11-27 — Major Cumulative Performance, Script & SEO Update (Francesco, self)
 
 **Action category: Performance, third-party scripts, database hygiene, SEO/URLs, cache purge**
