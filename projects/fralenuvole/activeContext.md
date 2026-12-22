@@ -4,7 +4,9 @@
 
 ## Where it stands
 
-- **Uncommitted local test-hygiene cleanup (`2026-12-22`, `./check.sh` & `phpcs` on `tests/` green):**
+- **Uncommitted local `W2-43` CTA cluster (`2026-12-22`, `./check.sh` & `phpcs` green):**
+  - Added `close-business` cluster in `config/environment/post-cta/pbs.php` routing to `close-business-georgia` (with Accounting Recovery and Legal Services secondary links) and invariant assertions in `tests/invariants/post-cta-test.php`. Categories `close-business` (`1185`, EN) and `zakrytie-biznesa` (`1187`, RU) are created, Polylang-linked, and assigned to posts `43099` and `43096` on staging and live (no per-post meta override needed; activates automatically on plugin deploy).
+- **Previously committed (`2026-12-22`, `737eaf1` / `ef0cea1`, `./check.sh` & `phpcs` green):**
   - Folded real-module batch, multi-number split, Unicode/vanity/zero-width normalization, and `PHONE_COUNTRY_CONFIGS` structure checks into `tests/phone-pattern-gate-test.php` (64/64 passing) and deleted the stale copy-pasted `tests/phone-sanitizer-audit.php`.
   - Reorganized `tests/invariants/` from 18 audit-diary and micro-fix files into 13 subsystem files (`cache`, `channel-tracking`, `core-and-admin`, `currency-conversion`, `environment`, `language-permissions`, `post-cta`, `public-seo-and-performance`, `rewriter`, `rum-contract`, `schema`, `translator-and-modules`, `wsform`), preserving all **554** invariant assertions (`0` failed, `0` `phpcs` issues).
   - Updated `AGENTS.md` and `tests/invariants/README.md` with the one-file-per-subsystem test rule.
