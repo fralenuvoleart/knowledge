@@ -28,6 +28,6 @@ URL rather than assuming.
 
 ## Invariants
 
-- 175 tracked files; a WordPress core update must not add any.
+- A WordPress core update must not add tracked files to the repository.
 - Credentials never enter the repository — this was violated once (SFTP password) and fixed on
   2026-11-05.

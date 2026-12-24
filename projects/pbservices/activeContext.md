@@ -1,16 +1,25 @@
 # Active Context
 
-**As of 2026-12-14**
+**As of 2026-12-24**
 
 ## Active Strategy — Holistic 2026 SEO/GEO Strategy for pbservices.ge - EN (LOCKED)
 
 - **Master Strategy & Execution Tracker (Source of Truth):** `~/Documents/Reports/pbservices.ge/seo-strategy-2026-12/Holistic-2026-SEO-GEO-Strategy-pbservices.ge-EN.md`
 - **Owner Summary (1–2 page PDF + MD):** `~/Documents/Reports/pbservices.ge/seo-strategy-2026-12/Summary-SEO-GEO-Strategy-pbservices.ge-EN.pdf`
-- **Live Task & KPI Tracker (Google Sheet):** `https://docs.google.com/spreadsheets/d/1AWvV2TcWOV33EZOkvPc_VLA9BWWDPeB1ogC-lX10fjk/edit` (tabs: `SEO Tasks`, `GEO Tasks`, `SEO KPIs`, `Scored Posts`)
+- **Live Task & KPI Tracker (Google Sheet):** `https://docs.google.com/spreadsheets/d/1AWvV2TcWOV33EZOkvPc_VLA9BWWDPeB1ogC-lX10fjk/edit` (tabs: `SEO Tasks`, `GEO Tasks`, `Scored Posts`, `Optimized Posts`, `SEO KPIs`, `SEO Tasks - 2. Wave`)
 - **Semrush Setup & Baseline Exports:** `~/code/knowledge/projects/pbservices/semrush.md` (raw CSV drop-ins under `~/Documents/Reports/pbservices.ge/semrush/`)
 - **Frozen Baseline, Findings & Adversarial Log:** `~/Documents/Reports/pbservices.ge/seo-strategy-2026-12/baseline/` (`BASELINE.md`, `FINDINGS.md`, `ADVERSARIAL_AUDIT.md`)
-- **Decision:** On-page/schema/entity **GEO is integrated inside the 3-week SEO sprint** (single edit pass per page); AI citation tracking (`20` prompts × `3+` runs/engine) launches in Week 3; strictly off-site authority (`+15` GBP reviews + `10` directory/article placements) runs **last**, after all on-site work finishes.
-- **Current Status:** **`13 / 13` core tasks Done (`100.0%`), plus `M3`/`M4` Closed, `C1` Closed/Ruled Out (`2026-12-07`), `C2` Done live (`2026-12-08`), `R1` Done (`2026-12-08`), `W1` & `W2` Done live (`2026-12-08`), `W3` Done live (`2026-12-10`), `W4` Done live (`2026-12-11`, both Work Permit & Visa/Residency services), Backlog `P4` Done (`O2` & `M6` Done), and Backlog `P2` Done live (`2026-12-16`, all 5/5 Wave 3 service pages: Tax Residency, Apostille, Crypto License, Accounting, Legal Services)** — the entire 3-week EN SEO/GEO sprint plus Wave 3 is complete. **`GEO Tasks`** holds `G01–G08` (`4 / 8` Fixed: `G03` via `C2`, `G02`/`G04`/`G08` across `W1–W4`; `G01` pricing skipped per owner; `G05` awaits `O1` GBP reviews; `G06–G07` in Backlog). Off-site authority (`O1`), Work Permit net-new legal tables (`P1`), HTML trim, and RU/AR/ZH SEO sit in `Backlog`.
+- **Completed Live Baseline:**
+  - **EN SEO/GEO Sprint + Waves 1–3 (`2026-12-07`–`2026-12-16`):** Core `13/13` tasks, `M3`/`M4`, `C1` (ruled out), `C2`, `R1`, `W1–W4`, `P4` (`O2`/`M6`), and `P2` (5 Wave 3 services).
+  - **Pricing & HR Guides (`2026-12-17`–`2026-12-18`):** `P3`/`G01` transparent ACPT EUR/GEL pricing + `OfferCatalog` JSON-LD across `25/25` EN services (`44/44` offers); `G06` 4-way Georgia hiring-model comparison guide (`42476`), HR Outsourcing refresh (`21885`), and `fralenuvole` CTA cluster (`c6ab516`).
+  - **Wave 2 SEO/GEO Recheck (`2026-12-22`, `SEO Tasks - 2. Wave`):** **`41 / 42` (`97.6%`) Done live** across Batches 1–4 (17 EN service pages, 19 EN commercial blogs, Phase 1C hygiene blockers, approved nits, and `W2-43` in `fralenuvole`).
+  - **`GEO Tasks`:** `6 / 8` Live (`G01–G04`, `G06`, `G08`); only `G05` and `G07` remain Open.
+- **Open Next (EN SEO/GEO):**
+  - **`P5` / `W2-13`:** `/services/wedding-tbilisi-georgia/` (ID `41923`) — standalone pricing (ACPT EUR/GEL vs. legacy USD cards), meta description, and title/prose alignment.
+  - **`O1` + `G05`:** Off-Site Authority (`+15` verified GBP reviews + `8–10` backlink-gap placements + client-archetype review snippets on W1–W4 service pages).
+  - **`G07` (Backlog):** Ungated "PB Services vs. Big Four / Relocation Firms" comparison & 3 vertical audience hubs (IT/Nomads, SMEs, Investors).
+  - **New Homepage Draft (`/homestory/`, reviewed `2026-12-19`):** Pre-launch items: remove `noindex`, set live SEO title/meta, replace 3 placeholder Q&A videos with Rati's final recordings, set headings/`strong` to `font-weight: 500–600`, optionally make full "Who we support" cards clickable & soften 4-step scroll-reveal delay, and annotate launch date in GA4/GSC.
+  - **Later Backlog:** RU/AR/ZH SEO rollout, HTML trim.
 
 ## Active Lead Investigation (Updated 2026-12-14)
 
@@ -19,7 +28,7 @@
 - **Current Status:** Reconciled across all 9 live systems + Aimers Google Ads & Yandex Direct agency reports:
   - **Customer Webforms (`-28.9%`, `16.26 → 11.56/d` across `Aug 1–Oct 21` vs `Oct 22–Dec 12`, excl. `@pbservices.ge`):** `95.3%` external traffic drop (`Google Organic -36.6%` [`30.5%` share, Nov 10–24 Core Update `-58.0%` GSC clicks], `Yandex Ads -37.1%` [`19.5%`, clicks `-44.5%` while form CVR jumped `+58.8%`], `Google Ads -14.0%` [`18.0%`, clicks `-20.2%` while click→Monday WF CVR rose `+8.6%`], `AI/Referrals/Yandex Org. -51.3%` [`20.2%`], `Direct -19.0%` [`7.0%`]) + `4.7%` end of office homepage batch pastes. First-week `Oct 22–28` `-51.5%` cliff was `66.2%` an unspotted **Oct 24–27 Google Ads blackout** (`+75.1%` rebound to `16.00/d` on `Oct 29–31`); early-Dec `-18.7%` dip (`12.30 → 10.00/d`) is **Dec 1–14 Google Ads `-32.6%` Legal spend / `-30.7%` clicks** (disapproved ads + `-47.7%` `Europe+Asia+ME` spend).
   - **Social CTAs & Disproved Form/Flag Bugs:** Website GA4 button users dropped in lockstep (`WA -28.0%`, `TG -39.8%`); Monday TG `+35.6%` was an Oct 1–14 Respond.io outage + `@pbservices.ge` proxy logging + Dec 1 backfill artifact (real active-day Respond.io TG `-34.3%`; WA `-13.0%` cushioned by Paid Ads' `6:1` form preference & off-site chats). GA4 `form_start` (`-2.9%`) is synthetic `populateFormFields()` script noise (International GA4 completion flat `+0.6%`); Monday phone flags (`50.4% → 0.2%`) vanished across WhatsApp (`50.2% → 0.0%`) and Webforms together when Monday UI triage clicks ended `Oct 20 06:11 UTC`; 33d RUM shows `82.0%` submit success (`84.0%` International) and `10` lost phone blocks (`0.30/d`, `7` intl = `~6/mo`). Live Form 12 `E164` + `Validate Number` restored + `Hide Form When Shown` enabled (`2026-12-14`).
-- **Open Next:** (1) Restore Dec Google Ads `-32.6%` spend / disapproved ads & check Yandex `118620449` geo exclusions; (2) deploy `fralenuvole` `5fb3227` RU/AR/ZH phone-error translations + Kinsta cache purge + Polylang strings; (3) refine `metrics.py` rapid homepage batch-paste / `@pbservices.ge` proxy handling & run end-of-Dec v3 `lead-investigation`; (4) confirm outreach on rescued Dec 8 lead `#855`.
+- **Open Next:** (1) Confirm Dec Google Ads `-32.6%` spend / disapproved ads recovery & post-Nov-19 Yandex `118620449` geo check; (2) deploy `fralenuvole` `5fb3227` RU/AR/ZH phone-error translations + Kinsta cache purge + Polylang strings; (3) run end-of-Dec v3.1 `lead-investigation` to measure post-Wave-1/2 organic & paid recovery; (4) confirm outreach on rescued Dec 8 lead `#855`.
 
 ## Running by itself
 
