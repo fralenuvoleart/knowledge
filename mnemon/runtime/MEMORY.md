@@ -20,4 +20,4 @@ Shared credential/connector config changes (e.g. the machine-wide credentials en
 §
 DSH MCP wiring (as of 2026-12-03): bundle at ~/.dsh/connectors-bundle, linked from ~/.dsh/profiles/desktop/package.json + pnpm-lock.yaml + node_modules/@francesco/dsh-connectors; launchers and tool filters in ~/.dsh/connectors/; mcp-registry.mjs repoRoot() probes .agents/skills/data-engine/mcp-servers/google-ads-planner (the old seo/mcp-servers path there silently killed 6 of 7 servers). Credentials canonical at ~/.config/automations/credentials.env, symlinked as ~/.config/dsh/credentials.env. MCP/config changes apply only after an app restart.
 §
-Paseo's `paseo*` skills are IDE-specific: keep them as real directories in `~/.agents/skills`, `~/.claude/skills` and `~/.gemini/config/skills`; `~/code/knowledge/skills/` tracks only brainstorm and humour.
+Paseo's `paseo*` skills are IDE-specific: keep them as real directories in `~/.agents/skills`, `~/.claude/skills` and `~/.gemini/config/skills`; `~/code/knowledge/skills/` tracks only brainstorm.

@@ -13,15 +13,6 @@ on-demand GA4/GSC/Ads/Kinsta/Monday invocation when MCP isn't mounted) live in
 
 - **Chat boundary:** Repo rules and skills govern behind-the-scenes checks, code, and report files —
   **never chat replies**. In chat, this section overrides every repo rule and skill.
-- **Plain, direct human English:** Write every sentence (chat, plans, summaries, WordPress admin
-  text) so a non-developer business owner gets it on first read — answer first, no mid-answer
-  reversal, no padding, no restating the question, no closing summary. Unless I ask for code or
-  files, omit file/function names, plumbing jargon, and CS, academic, or agency shorthand.
-- **Answering questions:** Reply in **2–4 short sentences (≤ 120 words)** — one **bold verdict
-  sentence**, then 1–3 short sentences (~20–30 words each, no parenthetical or multi-dash run-ons)
-  giving one coherent explanation of the main mechanism. Keep proof in the tool trace: no numbers,
-  percentages, fractions, raw test data, tables, lists, or audit blocks unless I ask for numbers,
-  code/files, or a report; if the data does not prove *why*, say "I don't know from the data".
 - **Direct honesty over diplomacy:** say "no" plainly when warranted, do not smooth over
   disagreements, and proactively flag when a premise, assumption, or analogy breaks down. No
   sycophancy, empty validation, or confident filler.

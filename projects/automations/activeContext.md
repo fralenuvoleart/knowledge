@@ -1,6 +1,6 @@
 # Active Context — automations
 
-**2026-12-22**
+**2026-12-24**
 
 ## Where it stands
 
@@ -13,6 +13,8 @@
 
 ## Open
 
+- **Report Stack Golden-Standard Remediation — ALL 4 BATCHES COMPLETE (2026-12-24, `specs/{report-engine-golden-foundation,report-export-typst-and-profiles,website-analysis-golden-remediation,seo-and-lead-investigation-remediation}.md`, local-only):** Archived in `progress.md`; `scratch/handoff.md` retired. Batch 1 (`report-engine`), Batch 2 (`report-export`), Batch 3 (`website-analysis`), and Batch 4 (`seo-analysis` `F<id>` valid-ID/object wiring, raw typed/`None` objects + `SEO_FIELD_FORMATTERS` + explicit `facts`, 4-watch `group_key`/`impact_score`, shared `prose_review` alignment with read-only `seo_register_state` SHA parity, `previous_ctx` + Appendix B `% change`, `default_interp` `None` guards; `lead-investigation` `C11e` `\bestimated?\b`, `C11f` `needs_ui_check` + `ui_check_required` + `min(explained_share_pct)`, `--allow-partial` `"n/a"` strip, section-scoped `_strip_glossary`; `test_plugin_contract.py` `require_prose_review = True` + `prose_review.py --interp --record`; `perf_prose_review.py` `"next step"` exemption; §C `[Nit]` parked in `BACKLOG.md`). Fresh-context reviews (`No blocking issues found.`) and full `bash check.sh` `ALL GREEN`.
+- **Report Framework Generalization Phases 1–8 COMPLETE (2026-12-23, local-only):** Archived in `progress.md`.
 - **Residual Shadow-Overlap Suppression & Correlation Clarity COMPLETE (2026-12-22, `specs/shadow-overlap-clarity.md`, local-only):** Extended `report-engine/scripts/analytics.py::residual_peel` with `residual_cohorts` and absorbed-driver `overall` totals, unified `perf_anomalies.shadow_info` across `perf_meaning.is_shadow_overlap`, `perf_cards.{must_name_rows,summary_red_mismatches}`, and `perf_anomalies.page1_rows` so cohorts dropping to `<= 5%` outside peeled drivers (`Mobile`, `Service pages`, etc.) cannot hijack headline Alarms or page-1 `04 Anomalies` regardless of raw lead count, added the `Overlap shadows` correlation line + appendix `{sub:overlap with ...}` tags + `_peel_block` absorbed-driver reconciliation bullet in `perf_anomalies_section.py`. Verified via full `bash check.sh` `ALL GREEN`, fresh-context review (`No blocking issues found.`), and live 21 Dec `pbservices.ge` MD + strict Typst PDF rebuild (`build a25153ec`, `VALIDATE: ALL PASSED`, visually verified pages 1/3/4).
 - **Positive Trends Parity with Complete Honesty COMPLETE (2026-12-22, `specs/positive-trends-parity.md`, `66ba230`, local-only):** Archived in `progress.md`.
 - **Approved 4-Phase Report Skills Consolidation Roadmap (`specs/skills-consolidation-plan.md`, ALL 4 PHASES COMPLETE):** Phase 1 (`6b9a07e`, `report-export` modular Typst themes, profiles, `bridge` chart), Phase 2 (`0293143`, `website-analysis` `WebsiteHealthSummary` `1.0`), Phase 3 (`0e7e91c`, `seo-analysis` Golden Standard + `<850L` 1-way DAG), and Phase 4 (`0d25f97`, `monday` standalone read-only skill + `lead-investigation` multi-site decoupling, `data-engine` `_shared/cache/` + unified rules, Phase 2 `website_health.json` consumption, and `<850L` 6-layer 1-way DAG; `scratch/handoff.md` retired) are all complete and verified `ALL GREEN`. Archived in `progress.md`.
